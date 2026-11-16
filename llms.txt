@@ -1,0 +1,13 @@
+# Macroeconomics I
+
+## Pages
+
+- [Macroeconomics I](https://kazuyanagimoto.com/course-kobe-macro1-2026/index.llms.md)
+- [[[1]{.chapter-number}  [Real Business Cycle Model]{.chapter-title}]{#sec-rbc .quarto-section-identifier}](https://kazuyanagimoto.com/course-kobe-macro1-2026/01-rbc.llms.md)
+- [[[2]{.chapter-number}  [New Keynesian Model]{.chapter-title}]{#sec-nk .quarto-section-identifier}](https://kazuyanagimoto.com/course-kobe-macro1-2026/02-nk.llms.md)
+- [[[3]{.chapter-number}  [Diamond-Mortensen-Pissarides Framework]{.chapter-title}]{#sec-dmp .quarto-section-identifier}](https://kazuyanagimoto.com/course-kobe-macro1-2026/03-dmp.llms.md)
+- [[付録 A — Linearization]{#sec-apdx-linearization .quarto-section-identifier}](https://kazuyanagimoto.com/course-kobe-macro1-2026/11-linearization.llms.md)
+- [[付録 B — 証明]{#sec-apdx-proof .quarto-section-identifier}](https://kazuyanagimoto.com/course-kobe-macro1-2026/12-proofs.llms.md)
+- [[付録 C — Foundations]{#sec-apdx-foundation .quarto-section-identifier}](https://kazuyanagimoto.com/course-kobe-macro1-2026/13-foundation.llms.md)
+- [参考文献](https://kazuyanagimoto.com/course-kobe-macro1-2026/references.llms.md)
+- [Macroeconomics I](https://kazuyanagimoto.com/course-kobe-macro1-2026/Macroeconomics-I.pdf)
