@@ -1,0 +1,38 @@
+color:
+  palette:
+    white: "#ffffff"
+    gray-100: "#f8f9fa"
+    gray-200: "#e9ecef"
+    gray-300: "#ddd"
+    gray-400: "#ced4da"
+    gray-500: "#adb5bd"
+    gray-600: "#868e96"
+    gray-700: "#495057"
+    gray-800: "#343a40"
+    gray-900: "#212529"
+    black: "#000000"
+    # Course palette, shared with the R figures (mypalette) and the logo.
+    teal: "#0f6a81"
+    rose: "#c2676d"
+    rust: "#995041"
+    plum: "#5c363a"
+    salmon: "#d5968c"
+    aqua: "#45939c"
+  primary: teal
+  secondary: rose
+  tertiary: rust
+  light: gray-100
+  dark: gray-800
+
+# Code font for both formats. The website loads it from Google Fonts, and the
+# Typst PDF gets it from the same source: Quarto downloads the static TTF into
+# .quarto/typst/fonts and hands that directory to Typst, so no font has to be
+# installed on the CI runner or committed to the repository.
+typography:
+  fonts:
+    - family: Fira Code
+      source: google
+  monospace: Fira Code
+  monospace-inline:
+    color: gray-900
+    background-color: gray-200

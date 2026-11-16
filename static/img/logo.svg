@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="592" viewBox="0 0 512 592">
+  <!-- Course palette (_brand.yml) on a cream ground. The teal area is actual
+       output, the rose line is natural (flexible-price) output, so the space
+       between them is the output gap; the dashed line is the trend. -->
+  <defs><clipPath id="hexClip"><path d="M256 14 L500.2 155 L500.2 437 L256 578 L11.8 437 L11.8 155 Z"/></clipPath></defs>
+  <g clip-path="url(#hexClip)">
+    <rect width="512" height="592" fill="#fbf3ea"/>
+    <path d="M-20 431 L-12 424 L-4 415 L4 407 L12 397 L19 388 L27 378 L35 368 L43 359 L51 349 L59 340 L67 331 L75 323 L83 316 L90 309 L98 304 L106 299 L114 295 L122 293 L130 291 L138 290 L146 291 L153 292 L161 295 L169 298 L177 302 L185 307 L193 312 L201 318 L209 324 L217 330 L224 337 L232 343 L240 349 L248 355 L256 360 L264 364 L272 368 L280 372 L288 374 L295 375 L303 375 L311 375 L319 373 L327 370 L335 366 L343 362 L351 356 L359 349 L366 342 L374 333 L382 325 L390 316 L398 306 L406 296 L414 286 L422 277 L429 267 L437 258 L445 249 L453 241 L461 234 L469 227 L477 221 L485 216 L493 212 L500 209 L508 208 L516 207 L524 207 L532 208 L532 620 L-20 620 Z" fill="#0f6a81"/>
+    <line x1="-20" y1="386" x2="532" y2="264" stroke="#fbf3ea" stroke-width="10"
+          stroke-dasharray="28,20" stroke-linecap="round"/>
+    <path d="M-20 465 L-12 453 L-4 440 L4 426 L12 411 L19 396 L27 380 L35 364 L43 349 L51 333 L59 319 L67 305 L75 292 L83 281 L90 271 L98 262 L106 255 L114 250 L122 247 L130 245 L138 245 L146 247 L153 251 L161 257 L169 264 L177 272 L185 282 L193 292 L201 303 L209 315 L217 328 L224 340 L232 352 L240 364 L248 375 L256 386 L264 395 L272 403 L280 410 L288 415 L295 419 L303 421 L311 421 L319 419 L327 415 L335 410 L343 403 L351 394 L359 384 L366 372 L374 359 L382 345 L390 330 L398 315 L406 299 L414 284 L422 268 L429 253 L437 238 L445 224 L453 211 L461 199 L469 189 L477 180 L485 173 L493 167 L500 164 L508 162 L516 162 L524 163 L532 167" fill="none" stroke="#c2676d" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <!-- Hexagon border (pointy-top), as on an R hex sticker -->
+  <path d="M256 14 L500.2 155 L500.2 437 L256 578 L11.8 437 L11.8 155 Z" fill="none" stroke="#0f6a81" stroke-width="26" stroke-linejoin="round"/>
+</svg>
