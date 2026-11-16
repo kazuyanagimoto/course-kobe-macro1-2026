@@ -30,6 +30,8 @@ book:
     logo: static/img/logo.svg
     search: false
   downloads: [pdf]
+  # Under book:, not website: (Quarto 1.11 ignores website: in a book project).
+  llms-txt: true
   chapters:
     - index.qmd
     - text: RBC Model
@@ -43,9 +45,6 @@ book:
     - 12-proofs.qmd
     - 13-foundation.qmd
     - references.qmd
-
-website:
-  llms-txt: true
 
 bibliography: references.bib
 csl: chicago-author-date.csl
