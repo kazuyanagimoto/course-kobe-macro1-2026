@@ -1,9 +1,0 @@
-/*-- scss:defaults --*/
-// Callouts in the course palette (_brand.yml) instead of Bootstrap's blue,
-// green, red, orange and yellow. Literal values, because the brand variables
-// are not yet defined when this defaults layer is read.
-$callout-color-note: #0f6a81;      // teal
-$callout-color-tip: #45939c;       // aqua
-$callout-color-important: #c2676d; // rose
-$callout-color-warning: #995041;   // rust
-$callout-color-caution: #5c363a;   // plum
