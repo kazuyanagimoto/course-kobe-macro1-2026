@@ -6,7 +6,7 @@
 // Steady state and transition of the DMP model in the (u, v) plane.
 //
 // The curves come from the model's own equations, with the matching
-// parameters of the calibration in 03-dmp.qmd (tbl-dmp-params):
+// parameters of the calibration in 04-dmp.qmd (tbl-dmp-params):
 //   BC: M(u, v) + sigma u = sigma, M(u, v) = chi u^eta v^(1 - eta), i.e.
 //       v = (sigma (1 - u) / (chi u^eta))^(1 / (1 - eta));
 //   JC: v = theta u, a ray from the origin whose slope theta is pinned down

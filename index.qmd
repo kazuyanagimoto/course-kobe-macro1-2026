@@ -6,9 +6,10 @@
 
 | 章 | 主な参考文献 | 課題の提出期限 |
 |:---|:---|:---|
-| [RBC Model](01-rbc.qmd) | @azzimonti2026, Chapter 14 | 2026-12-22 |
-| [New Keynesian](02-nk.qmd) | @ascari2012; @gali2015, Chapter 3 | 2027-01-12 |
-| [DMP Framework](03-dmp.qmd) | @azzimonti2026, Chapter 20 | 2027-01-26 |
+| [Linearization](01-linearization.qmd) | | |
+| [RBC Model](02-rbc.qmd) | @azzimonti2025, Chapter 14 | 2026-12-22 |
+| [New Keynesian](03-nk.qmd) | @ascari2012; @gali2015, Chapter 3 | 2027-01-12 |
+| [DMP Framework](04-dmp.qmd) | @azzimonti2025, Chapter 20 | 2027-01-26 |
 : {tbl-colwidths="[30, 45, 25]"}
 
 ## 成績について

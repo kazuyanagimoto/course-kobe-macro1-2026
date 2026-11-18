@@ -15,8 +15,8 @@
 -- left as they are.
 --
 -- A chapter is the first level-1 heading of a file listed under `chapters:`
--- or `appendices:` in _quarto.yml, either as `- 01-rbc.qmd` or as the
--- `file: 01-rbc.qmd` of an entry that sets its own sidebar `text:`.
+-- or `appendices:` in _quarto.yml, either as `- 02-rbc.qmd` or as the
+-- `file: 02-rbc.qmd` of an entry that sets its own sidebar `text:`.
 
 local kinds -- id -> "chapter" | "appendix", read on first use
 

@@ -34,16 +34,17 @@ book:
   llms-txt: true
   chapters:
     - index.qmd
+    - text: Linearization
+      file: 01-linearization.qmd
     - text: RBC Model
-      file: 01-rbc.qmd
+      file: 02-rbc.qmd
     - text: New Keynesian
-      file: 02-nk.qmd
+      file: 03-nk.qmd
     - text: DMP Framework
-      file: 03-dmp.qmd
+      file: 04-dmp.qmd
   appendices:
-    - 11-linearization.qmd
-    - 12-proofs.qmd
-    - 13-foundation.qmd
+    - a1-proofs.qmd
+    - a2-foundation.qmd
     - references.qmd
 
 bibliography: references.bib
@@ -56,8 +57,8 @@ number-depth: 3
 filters:
   # @sec-x as 第1章 / 1.2節 / 付録A instead of チャプター 1 / セクション 1.2.
   - static/filters/sec-ref-ja.lua
-  # static/cetz/*.svg at their natural size, so all figures share one text size.
-  - static/filters/cetz-width.lua
+  # CeTZ and R figures at their natural size, so all share one text size.
+  - static/filters/figure-width.lua
   # HTML only: a theorem label with nothing after it gets a paragraph of its
   # own, so that the label line styled in styles.css leaves no empty line.
   - path: static/filters/theorem-label.lua
@@ -70,6 +71,8 @@ fig-notes-title: "注:"
 
 format:
   html:
+    # R figures as SVG, as in the PDF (see knitr: below).
+    fig-format: svg
     lightbox: true
     code-tools: true
     theme:
@@ -94,6 +97,16 @@ format:
 execute:
   freeze: auto
 
+# R figures: the cairo svg() device in both formats, with Source Sans Pro (the
+# latin sans-serif of the PDF headings) for text and for the Greek letters of
+# plotmath. The glyphs are outlined into the SVG, so the figures need no font
+# where they are shown.
+knitr:
+  opts_chunk:
+    dev.args:
+      family: Source Sans Pro
+      symbolfamily: Source Sans Pro
+
 crossref:
   fig-title: "図"
   fig-prefix: "図"
@@ -113,5 +126,12 @@ crossref:
   cor-prefix: "系"
   exm-title: "例"
   exm-prefix: "例"
+
+# Labels that crossref: does not take. Quarto's Japanese translation has no
+# algorithm label and calls a remark 注釈; macro4 uses 注意.
+language:
+  crossref-alg-title: "アルゴリズム"
+  crossref-alg-prefix: "アルゴリズム"
+  environment-remark-title: "注意"
 
 lang: ja
