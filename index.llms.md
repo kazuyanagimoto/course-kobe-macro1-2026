@@ -12,7 +12,7 @@
 
 公開
 
-最終更新: 2026年11月16日
+最終更新: 2026年11月18日
 
 # はじめに
 
@@ -22,9 +22,10 @@
 
 | 章 | 主な参考文献 | 課題の提出期限 |
 |:---|:---|:---|
-| [RBC Model](01-rbc.llms.md) | Azzimonti et al. ([2026](#ref-azzimonti2026)), Chapter 14 | 2026-12-22 |
-| [New Keynesian](02-nk.llms.md) | Ascari and Rossi ([2012](#ref-ascari2012)); Galí ([2015](#ref-gali2015)), Chapter 3 | 2027-01-12 |
-| [DMP Framework](03-dmp.llms.md) | Azzimonti et al. ([2026](#ref-azzimonti2026)), Chapter 20 | 2027-01-26 |
+| [Linearization](01-linearization.llms.md) |  |  |
+| [RBC Model](02-rbc.llms.md) | Azzimonti et al. ([2025](#ref-azzimonti2025)), Chapter 14 | 2026-12-22 |
+| [New Keynesian](03-nk.llms.md) | Ascari and Rossi ([2012](#ref-ascari2012)); Galí ([2015](#ref-gali2015)), Chapter 3 | 2027-01-12 |
+| [DMP Framework](04-dmp.llms.md) | Azzimonti et al. ([2025](#ref-azzimonti2025)), Chapter 20 | 2027-01-26 |
 
 ## 成績について
 
@@ -67,6 +68,6 @@
 
 Ascari, Guido, and Lorenza Rossi. 2012. “Trend Inflation and Firms Price-Setting: Rotemberg Versus Calvo”. *The Economic Journal* 122 (563): 1115–41. <https://doi.org/10.1111/j.1468-0297.2012.02517.x>.
 
-Azzimonti, Marina, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. 2026. *Macroeconomics*. Oxford University Press. <https://phdmacrobook.org/>.
+Azzimonti, Marina, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. 2025. *Macroeconomics*.
 
 Galí, Jordi. 2015. *Monetary Policy, Inflation, and the Business Cycle: An Introduction to the New Keynesian Framework and Its Applications*. 2番目 ed. Princeton University Press.
