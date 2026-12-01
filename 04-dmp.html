@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-183584af5f11c80cca34335377750233.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b52aaba0d90d174a483f441e6af39605.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-69074854d97fca00bafd7d4552874c7c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-b52aaba0d90d174a483f441e6af39605.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0a17d74de3e2855496f3358e4683a55c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-dc8a61fea3e32b01da0872cf4f7ae2b9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0a17d74de3e2855496f3358e4683a55c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -496,7 +496,7 @@ M(\overline{u}, v) + \sigma \overline{u} = \sigma.
 <details class="code-fold">
 <summary>コード</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># JOLTS divides job openings by payroll employment plus openings, V / (E + V).</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># As in Azzimonti et al. (2026, fig. 20.4), this is turned into openings per</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># As in Mukoyama and Şahin (2026, fig. 20.4), this is turned into openings per</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># member of the labor force: V / (E + U) = V / E * (1 - u).</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>beveridge <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"beveridge_data.csv"</span>),</span>
@@ -561,10 +561,10 @@ M(\overline{u}, v) + \sigma \overline{u} = \sigma.
 <div id="fig-bc-us" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bc-us-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="04-dmp_files/figure-html/fig-bc-us-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="図&nbsp;4.4: アメリカのベバリッジ曲線FRED の月次データ. JOLTS の求人率 (JTSJOR) と CPS の失業率 (UNRATE). 求人率は @azzimonti2025 [fig. 20.4] と同じく, 労働力人口1人あたりの求人数に直している."><img src="04-dmp_files/figure-html/fig-bc-us-1.svg" class="img-fluid figure-img" style="width:80.0%"></a>
+<a href="04-dmp_files/figure-html/fig-bc-us-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="図&nbsp;4.4: アメリカのベバリッジ曲線FRED の月次データ. JOLTS の求人率 (JTSJOR) と CPS の失業率 (UNRATE). 求人率は @mukoyama2026 [fig. 20.4] と同じく, 労働力人口1人あたりの求人数に直している."><img src="04-dmp_files/figure-html/fig-bc-us-1.svg" class="img-fluid figure-img" style="width:80.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bc-us-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-図&nbsp;4.4: アメリカのベバリッジ曲線<div class="quarto-figure-notes" style="margin-top:1.5em;text-align:left;font-size:0.9em;"><em>注:</em> FRED の月次データ. JOLTS の求人率 (JTSJOR) と CPS の失業率 (UNRATE). 求人率は <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025, fig. 20.4</a>)</span> と同じく, 労働力人口1人あたりの求人数に直している.</div>
+図&nbsp;4.4: アメリカのベバリッジ曲線<div class="quarto-figure-notes" style="margin-top:1.5em;text-align:left;font-size:0.9em;"><em>注:</em> FRED の月次データ. JOLTS の求人率 (JTSJOR) と CPS の失業率 (UNRATE). 求人率は <span class="citation" data-cites="mukoyama2026">Mukoyama and Şahin (<a href="references.html#ref-mukoyama2026" role="doc-biblioref">2026, fig. 20.4</a>)</span> と同じく, 労働力人口1人あたりの求人数に直している.</div>
 </figcaption>
 </figure>
 </div>
@@ -657,13 +657,13 @@ J(z) &amp;= V(z) + (1-\gamma) \mathcal{S}(z).
 \frac{\kappa}{(1-\gamma)\lambda_{f}(\overline{\theta})} = \beta \left(\overline{z} - b + \frac{1-\sigma-\gamma\lambda_w(\overline{\theta})}{1-\gamma}\frac{\kappa}{\lambda_{f}(\overline{\theta})}\right).
 \tag{4.9}\]</span></span></p>
 <p><a href="#eq-ss-jc" class="quarto-xref">式&nbsp;<span>4.9</span></a> は定常状態の <span class="math inline">\(\overline{\theta} = \frac{\overline{v}}{\overline{u}}\)</span> を定める式とみなすことができます. したがって, 均衡における求人 <span class="math inline">\(v\)</span> と失業率 <span class="math inline">\(u\)</span> の関係は, <a href="#eq-beveridge-curve" class="quarto-xref">式&nbsp;<span>4.2</span></a> (BC) と <a href="#eq-ss-jc" class="quarto-xref">式&nbsp;<span>4.9</span></a> (JC) の交点によって決定されます.</p>
-<div id="fig-steady-state" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes="BC は @tbl-dmp-params のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 $v = \overline{\theta} u$ で, 2つの $\overline{\theta}$ の値は説明のための仮の値. @azzimonti2025 [fig. 20.5, 20.6] にならった.">
+<div id="fig-steady-state" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes="BC は @tbl-dmp-params のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 $v = \overline{\theta} u$ で, 2つの $\overline{\theta}$ の値は説明のための仮の値. @mukoyama2026 [fig. 20.5, 20.6] にならった.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-steady-state-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="./static/cetz/dmp_steady_state.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="図&nbsp;4.5: DMPモデルの定常状態と移行過程BC は 表&nbsp;tbl-dmp-params のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 v = \overline{\theta} u で, 2つの \overline{\theta} の値は説明のための仮の値. @azzimonti2025 [fig. 20.5, 20.6] にならった."><img src="./static/cetz/dmp_steady_state.svg" class="img-fluid figure-img" style="width:91.1%"></a>
+<a href="./static/cetz/dmp_steady_state.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="図&nbsp;4.5: DMPモデルの定常状態と移行過程BC は 表&nbsp;tbl-dmp-params のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 v = \overline{\theta} u で, 2つの \overline{\theta} の値は説明のための仮の値. @mukoyama2026 [fig. 20.5, 20.6] にならった."><img src="./static/cetz/dmp_steady_state.svg" class="img-fluid figure-img" style="width:91.1%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-steady-state-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-図&nbsp;4.5: DMPモデルの定常状態と移行過程<div class="quarto-figure-notes" style="margin-top:1.5em;text-align:left;font-size:0.9em;"><em>注:</em> BC は <a href="#tbl-dmp-params" class="quarto-xref">表&nbsp;<span>4.1</span></a> のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 <span class="math inline">\(v = \overline{\theta} u\)</span> で, 2つの <span class="math inline">\(\overline{\theta}\)</span> の値は説明のための仮の値. <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025, fig. 20.5, 20.6</a>)</span> にならった.</div>
+図&nbsp;4.5: DMPモデルの定常状態と移行過程<div class="quarto-figure-notes" style="margin-top:1.5em;text-align:left;font-size:0.9em;"><em>注:</em> BC は <a href="#tbl-dmp-params" class="quarto-xref">表&nbsp;<span>4.1</span></a> のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 <span class="math inline">\(v = \overline{\theta} u\)</span> で, 2つの <span class="math inline">\(\overline{\theta}\)</span> の値は説明のための仮の値. <span class="citation" data-cites="mukoyama2026">Mukoyama and Şahin (<a href="references.html#ref-mukoyama2026" role="doc-biblioref">2026, fig. 20.5, 20.6</a>)</span> にならった.</div>
 </figcaption>
 </figure>
 </div>
@@ -754,7 +754,7 @@ J(z) &amp;= V(z) + (1-\gamma) \mathcal{S}(z).
 </div>
 <ul>
 <li>モデルの一期間は１ヶ月とする (<span class="citation" data-cites="hagedorn2008">Hagedorn and Manovskii (<a href="references.html#ref-hagedorn2008" role="doc-biblioref">2008</a>)</span> では四半期の12分の1で, ほぼ1週間)</li>
-<li>RBCモデルで標準的な1年の割引因子 <span class="math inline">\(\beta = 0.947\)</span> <span class="citation" data-cites="cooley1995">(<a href="references.html#ref-cooley1995" role="doc-biblioref">Cooley and Prescott 1995</a>)</span> は, 1ヶ月あたり <span class="math inline">\(0.947^{\frac{1}{12}} \approx\)</span> 0.9955 に相当する. ここでは <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> と同じく <span class="math inline">\(\beta = 0.996\)</span> とする</li>
+<li>RBCモデルで標準的な1年の割引因子 <span class="math inline">\(\beta = 0.947\)</span> <span class="citation" data-cites="cooley1995">(<a href="references.html#ref-cooley1995" role="doc-biblioref">Cooley and Prescott 1995</a>)</span> は, 1ヶ月あたり <span class="math inline">\(0.947^{\frac{1}{12}} \approx\)</span> 0.9955 に相当する. ここでは <span class="citation" data-cites="mukoyama2026">Mukoyama and Şahin (<a href="references.html#ref-mukoyama2026" role="doc-biblioref">2026</a>)</span> と同じく <span class="math inline">\(\beta = 0.996\)</span> とする</li>
 <li>定常状態において <span class="math inline">\(\overline{z} = 1, \overline{\theta} = 1\)</span> とする</li>
 <li><span class="math inline">\(\kappa\)</span> の値は定常状態 <a href="#eq-ss-jc" class="quarto-xref">式&nbsp;<span>4.9</span></a> を用いて次のように計算される</li>
 </ul>
@@ -1349,7 +1349,7 @@ Q(z', X) = \beta f(z' | z) \frac{\mathcal{U}_c(C(z', \Omega(X), u'(X)))}{\mathca
 <li>次の期に <span class="math inline">\(z'\)</span> が実現した時に, 1単位の消費をもらえる保険 (Arrow security) の価格</li>
 <li>各状態 <span class="math inline">\(z'\)</span> に対する確率的割引因子</li>
 </ul>
-<p>この状態価格を導入すると, 労働者や企業の価値関数が <span class="math inline">\(Q(z', X)\)</span> を用いた形で書けます. それぞれの導出は <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> の Chapter 20 とその付録を参照してください.</p>
+<p>この状態価格を導入すると, 労働者や企業の価値関数が <span class="math inline">\(Q(z', X)\)</span> を用いた形で書けます. それぞれの導出は <span class="citation" data-cites="mukoyama2026">Mukoyama and Şahin (<a href="references.html#ref-mukoyama2026" role="doc-biblioref">2026</a>)</span> の本文と付録を参照してください.</p>
 <p><strong>労働者</strong></p>
 <p>家族にとって, 家族のメンバー (労働者) は, 確率的に雇用状態の変化する所得の過程とみなすことができます. したがって, 労働者の価値関数は <span class="math inline">\(Q(z', X)\)</span> を用いて次のように表されます.</p>
 <p><span id="eq-bellman-worker-dmp-rbc"><span class="math display">\[
@@ -1358,7 +1358,7 @@ W(X) &amp;= w(X) + \int Q(z', X)\left((1-\sigma)W(X') + \sigma U(X')\right)\, dz
 U(X) &amp;= b + \int Q(z', X)\left(\lambda_w(\theta(X))W(X') + (1-\lambda_w(\theta(X)))U(X')\right)\, dz'
 \end{aligned}
 \tag{4.11}\]</span></span></p>
-<p>導出の詳細は <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> の付録20.A.7 を参照してください.</p>
+<p>導出の詳細は <span class="citation" data-cites="mukoyama2026">Mukoyama and Şahin (<a href="references.html#ref-mukoyama2026" role="doc-biblioref">2026</a>)</span> の付録20.A.7 を参照してください.</p>
 <p><strong>企業</strong></p>
 <p>企業の価値関数も同様にして次のように表されます.</p>
 <p><span id="eq-bellman-firm-dmp-rbc"><span class="math display">\[
@@ -1367,7 +1367,7 @@ J(X) &amp;= y(X) - w(X) + \int Q(z', X)\left((1-\sigma)J(X') + \sigma V(X')\righ
 V(X) &amp;= -\kappa + \int Q(z', X)\left((1-\lambda_f(\theta(X)))V(X') + \lambda_f(\theta(X)) J(X')\right)\, dz'
 \end{aligned}
 \tag{4.12}\]</span></span></p>
-<p>導出の詳細は <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> の付録20.A.7 を参照してください. また, Free entry condition <span class="math inline">\(V(X) = 0\)</span> から,</p>
+<p>導出の詳細は <span class="citation" data-cites="mukoyama2026">Mukoyama and Şahin (<a href="references.html#ref-mukoyama2026" role="doc-biblioref">2026</a>)</span> の付録20.A.7 を参照してください. また, Free entry condition <span class="math inline">\(V(X) = 0\)</span> から,</p>
 <p><span id="eq-free-entry-dmp-rbc"><span class="math display">\[
 \frac{\kappa}{\lambda_f(\theta(X))} = \int Q(z', X) J(X')\, dz'.
 \tag{4.13}\]</span></span></p>
@@ -1395,7 +1395,7 @@ K' = (1 - \delta) K + Y - C - \kappa v
 </section>
 <section id="calibration-1" class="level3" data-number="4.6.4">
 <h3 data-number="4.6.4" class="anchored" data-anchor-id="calibration-1"><span class="header-section-number">4.6.4</span> Calibration</h3>
-<p>モデルの一期間は DMPモデルと同じく1ヶ月とし, <a href="#tbl-dmp-params" class="quarto-xref">表&nbsp;<span>4.1</span></a> のパラメータをそのまま用います. それに加えて, <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> にならい, 次のように設定します.</p>
+<p>モデルの一期間は DMPモデルと同じく1ヶ月とし, <a href="#tbl-dmp-params" class="quarto-xref">表&nbsp;<span>4.1</span></a> のパラメータをそのまま用います. それに加えて, <span class="citation" data-cites="mukoyama2026">Mukoyama and Şahin (<a href="references.html#ref-mukoyama2026" role="doc-biblioref">2026</a>)</span> にならい, 次のように設定します.</p>
 <ul>
 <li>効用関数は対数効用 <span class="math inline">\(\mathcal{U}(c) = \log c\)</span> とする</li>
 <li>資本分配率は <span class="citation" data-cites="cooley1995">Cooley and Prescott (<a href="references.html#ref-cooley1995" role="doc-biblioref">1995</a>)</span> の値 <span class="math inline">\(\alpha = 0.4\)</span> とする</li>
@@ -1411,7 +1411,7 @@ K' = (1 - \delta) K + Y - C - \kappa v
 </section>
 <section id="simulation-1" class="level3" data-number="4.6.5">
 <h3 data-number="4.6.5" class="anchored" data-anchor-id="simulation-1"><span class="header-section-number">4.6.5</span> Simulation</h3>
-<p><span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> は状態価格 <span class="math inline">\(Q(z', X)\)</span> と <span class="math inline">\(\theta(X)\)</span> を関数として反復計算する大域的な解法を用いていますが, ここではこれまでと同じく一次近似で解きます. 対数効用のもとでは, 状態価格は <span class="math inline">\(Q(z', X) = \beta f(z' | z) c / c'\)</span> です. したがって, 次期の変数 <span class="math inline">\(x(X')\)</span> に対する <span class="math inline">\(\int Q(z', X) x(X') \, dz'\)</span> は <span class="math inline">\(\beta \mathbb{E}_t\left[(c_t / c_{t+1}) x_{t+1}\right]\)</span> と書けて, Euler Equation と Job Creation Condition は次のようになります. <span class="math display">\[
+<p><span class="citation" data-cites="mukoyama2026">Mukoyama and Şahin (<a href="references.html#ref-mukoyama2026" role="doc-biblioref">2026</a>)</span> は状態価格 <span class="math inline">\(Q(z', X)\)</span> と <span class="math inline">\(\theta(X)\)</span> を関数として反復計算する大域的な解法を用いていますが, ここではこれまでと同じく一次近似で解きます. 対数効用のもとでは, 状態価格は <span class="math inline">\(Q(z', X) = \beta f(z' | z) c / c'\)</span> です. したがって, 次期の変数 <span class="math inline">\(x(X')\)</span> に対する <span class="math inline">\(\int Q(z', X) x(X') \, dz'\)</span> は <span class="math inline">\(\beta \mathbb{E}_t\left[(c_t / c_{t+1}) x_{t+1}\right]\)</span> と書けて, Euler Equation と Job Creation Condition は次のようになります. <span class="math display">\[
 \begin{aligned}
 \frac{1}{c_t} &amp;= \beta \mathbb{E}_t\left[\frac{1 + r_{t+1} - \delta}{c_{t+1}}\right], \\
 \frac{\kappa}{(1-\gamma)\lambda_f(\theta_t)} &amp;= \beta \mathbb{E}_t\left[\frac{c_t}{c_{t+1}} \left(y_{t+1} - b + \frac{1 - \sigma - \gamma \lambda_w(\theta_{t+1})}{1 - \gamma} \frac{\kappa}{\lambda_f(\theta_{t+1})}\right)\right].
@@ -1734,9 +1734,6 @@ K' = (1 - \delta) K + Y - C - \kappa v
 <div id="ref-andolfatto1996" class="csl-entry" role="listitem">
 Andolfatto, David. 1996. <span>“Business Cycles and Labor-Market Search”</span>. <em>American Economic Review</em> 86 (1): 112–32. <a href="https://www.jstor.org/stable/2118258">https://www.jstor.org/stable/2118258</a>.
 </div>
-<div id="ref-azzimonti2025" class="csl-entry" role="listitem">
-Azzimonti, Marina, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. 2025. <em>Macroeconomics</em>.
-</div>
 <div id="ref-barnichon2010" class="csl-entry" role="listitem">
 Barnichon, Regis. 2010. <span>“Building a Composite Help-Wanted Index”</span>. <em>Economics Letters</em> 109 (3): 175–78. <a href="https://doi.org/10.1016/j.econlet.2010.08.029">https://doi.org/10.1016/j.econlet.2010.08.029</a>.
 </div>
@@ -1752,6 +1749,9 @@ Krusell, Per, Toshihiko Mukoyama, and Ayşegül Şahin. 2010. <span>“Labour-Ma
 <div id="ref-merz1995" class="csl-entry" role="listitem">
 Merz, Monika. 1995. <span>“Search in the Labor Market and the Real Business Cycle”</span>. <em>Journal of Monetary Economics</em> 36 (2): 269–300. <a href="https://doi.org/10.1016/0304-3932(95)01216-8">https://doi.org/10.1016/0304-3932(95)01216-8</a>.
 </div>
+<div id="ref-mukoyama2026" class="csl-entry" role="listitem">
+Mukoyama, Toshihiko, and Ayşegül Şahin. 2026. <span>“Frictional Labor Markets”</span>. In <em>Macroeconomics</em>, 1番目 ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <a href="https://doi.org/10.1093/oso/9780197836019.003.0020">https://doi.org/10.1093/oso/9780197836019.003.0020</a>.
+</div>
 <div id="ref-shimer2005" class="csl-entry" role="listitem">
 Shimer, Robert. 2005. <span>“The Cyclical Behavior of Equilibrium Unemployment and Vacancies”</span>. <em>American Economic Review</em> 95 (1): 25–49. <a href="https://doi.org/10.1257/0002828053828572">https://doi.org/10.1257/0002828053828572</a>.
 </div>
@@ -1763,7 +1763,7 @@ Shimer, Robert. 2005. <span>“The Cyclical Behavior of Equilibrium Unemployment
 <ol>
 <li id="fn1"><p>NBERの<a href="https://www.nber.org/research/business-cycle-dating">Business Cycle Dating</a> には雇用に関する指数も含まれているため, ある意味当然の結果とも言えます.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>今までは企業はこの経済の外部から所有されていると暗に仮定していました.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> の付録20.A.8 の式では, <span class="math inline">\(1 - \gamma\)</span> が分母全体ではなく <span class="math inline">\(\beta (1 - \sigma - \gamma \chi)\)</span> だけを割る形になっています. その式に <a href="#tbl-dmp-params" class="quarto-xref">表&nbsp;<span>4.1</span></a> の値を代入すると <span class="math inline">\(\kappa\)</span> が負になるため, ここでは <a href="#eq-job-creation-dmp-rbc" class="quarto-xref">式&nbsp;<span>4.14</span></a> から導いた式を用います.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><span class="citation" data-cites="mukoyama2026">Mukoyama and Şahin (<a href="references.html#ref-mukoyama2026" role="doc-biblioref">2026</a>)</span> の付録20.A.8 の式では, <span class="math inline">\(1 - \gamma\)</span> が分母全体ではなく <span class="math inline">\(\beta (1 - \sigma - \gamma \chi)\)</span> だけを割る形になっています. その式に <a href="#tbl-dmp-params" class="quarto-xref">表&nbsp;<span>4.1</span></a> の値を代入すると <span class="math inline">\(\kappa\)</span> が負になるため, ここでは <a href="#eq-job-creation-dmp-rbc" class="quarto-xref">式&nbsp;<span>4.14</span></a> から導いた式を用います.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
@@ -2472,12 +2472,12 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-156"><a href="#cb13-156" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb13-157"><a href="#cb13-157" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-bc-us</span></span>
 <span id="cb13-158"><a href="#cb13-158" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "アメリカのベバリッジ曲線"</span></span>
-<span id="cb13-159"><a href="#cb13-159" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-notes: "FRED の月次データ. JOLTS の求人率 (JTSJOR) と CPS の失業率 (UNRATE). 求人率は @azzimonti2025 [fig. 20.4] と同じく, 労働力人口1人あたりの求人数に直している."</span></span>
+<span id="cb13-159"><a href="#cb13-159" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-notes: "FRED の月次データ. JOLTS の求人率 (JTSJOR) と CPS の失業率 (UNRATE). 求人率は @mukoyama2026 [fig. 20.4] と同じく, 労働力人口1人あたりの求人数に直している."</span></span>
 <span id="cb13-160"><a href="#cb13-160" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 5</span></span>
 <span id="cb13-161"><a href="#cb13-161" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3.5</span></span>
 <span id="cb13-162"><a href="#cb13-162" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
 <span id="cb13-163"><a href="#cb13-163" aria-hidden="true" tabindex="-1"></a><span class="co"># JOLTS divides job openings by payroll employment plus openings, V / (E + V).</span></span>
-<span id="cb13-164"><a href="#cb13-164" aria-hidden="true" tabindex="-1"></a><span class="co"># As in Azzimonti et al. (2026, fig. 20.4), this is turned into openings per</span></span>
+<span id="cb13-164"><a href="#cb13-164" aria-hidden="true" tabindex="-1"></a><span class="co"># As in Mukoyama and Şahin (2026, fig. 20.4), this is turned into openings per</span></span>
 <span id="cb13-165"><a href="#cb13-165" aria-hidden="true" tabindex="-1"></a><span class="co"># member of the labor force: V / (E + U) = V / E * (1 - u).</span></span>
 <span id="cb13-166"><a href="#cb13-166" aria-hidden="true" tabindex="-1"></a>beveridge <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
 <span id="cb13-167"><a href="#cb13-167" aria-hidden="true" tabindex="-1"></a>  here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"beveridge_data.csv"</span>),</span>
@@ -2658,7 +2658,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-342"><a href="#cb13-342" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-343"><a href="#cb13-343" aria-hidden="true" tabindex="-1"></a>@eq-ss-jc は定常状態の $\overline{\theta} = \frac{\overline{v}}{\overline{u}}$ を定める式とみなすことができます. したがって, 均衡における求人 $v$ と失業率 $u$ の関係は, @eq-beveridge-curve (BC) と @eq-ss-jc (JC) の交点によって決定されます.</span>
 <span id="cb13-344"><a href="#cb13-344" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-345"><a href="#cb13-345" aria-hidden="true" tabindex="-1"></a><span class="al">![DMPモデルの定常状態と移行過程](/static/cetz/dmp_steady_state.svg)</span>{#fig-steady-state fig-notes="BC は @tbl-dmp-params のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 $v = \overline{\theta} u$ で, 2つの $\overline{\theta}$ の値は説明のための仮の値. @azzimonti2025 <span class="co">[</span><span class="ot">fig. 20.5, 20.6</span><span class="co">]</span> にならった."}</span>
+<span id="cb13-345"><a href="#cb13-345" aria-hidden="true" tabindex="-1"></a><span class="al">![DMPモデルの定常状態と移行過程](/static/cetz/dmp_steady_state.svg)</span>{#fig-steady-state fig-notes="BC は @tbl-dmp-params のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 $v = \overline{\theta} u$ で, 2つの $\overline{\theta}$ の値は説明のための仮の値. @mukoyama2026 <span class="co">[</span><span class="ot">fig. 20.5, 20.6</span><span class="co">]</span> にならった."}</span>
 <span id="cb13-346"><a href="#cb13-346" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-347"><a href="#cb13-347" aria-hidden="true" tabindex="-1"></a>@fig-steady-state の (a) は, $BC$ と $JC_1$ の交点によって失業率 $\overline{u}$ と求人 $\overline{v}$ が決定される様子を示しています ($SS_1$).</span>
 <span id="cb13-348"><a href="#cb13-348" aria-hidden="true" tabindex="-1"></a></span>
@@ -2704,7 +2704,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-388"><a href="#cb13-388" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-389"><a href="#cb13-389" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-390"><a href="#cb13-390" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>モデルの一期間は１ヶ月とする (@hagedorn2008 では四半期の12分の1で, ほぼ1週間)</span>
-<span id="cb13-391"><a href="#cb13-391" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>RBCモデルで標準的な1年の割引因子 $\beta = 0.947$ <span class="co">[</span><span class="ot">@cooley1995</span><span class="co">]</span> は, 1ヶ月あたり $0.947^{\frac{1}{12}} \approx$ <span class="in">`{r} sprintf("%.4f", 0.947^(1 / 12))`</span> に相当する. ここでは @azzimonti2025 と同じく $\beta = 0.996$ とする</span>
+<span id="cb13-391"><a href="#cb13-391" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>RBCモデルで標準的な1年の割引因子 $\beta = 0.947$ <span class="co">[</span><span class="ot">@cooley1995</span><span class="co">]</span> は, 1ヶ月あたり $0.947^{\frac{1}{12}} \approx$ <span class="in">`{r} sprintf("%.4f", 0.947^(1 / 12))`</span> に相当する. ここでは @mukoyama2026 と同じく $\beta = 0.996$ とする</span>
 <span id="cb13-392"><a href="#cb13-392" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>定常状態において $\overline{z} = 1, \overline{\theta} = 1$ とする</span>
 <span id="cb13-393"><a href="#cb13-393" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\kappa$ の値は定常状態 @eq-ss-jc を用いて次のように計算される</span>
 <span id="cb13-394"><a href="#cb13-394" aria-hidden="true" tabindex="-1"></a></span>
@@ -3122,7 +3122,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-818"><a href="#cb13-818" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>次の期に $z'$ が実現した時に, 1単位の消費をもらえる保険 (Arrow security) の価格</span>
 <span id="cb13-819"><a href="#cb13-819" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>各状態 $z'$ に対する確率的割引因子</span>
 <span id="cb13-820"><a href="#cb13-820" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-821"><a href="#cb13-821" aria-hidden="true" tabindex="-1"></a>この状態価格を導入すると, 労働者や企業の価値関数が $Q(z', X)$ を用いた形で書けます. それぞれの導出は @azzimonti2025 の Chapter 20 とその付録を参照してください.</span>
+<span id="cb13-821"><a href="#cb13-821" aria-hidden="true" tabindex="-1"></a>この状態価格を導入すると, 労働者や企業の価値関数が $Q(z', X)$ を用いた形で書けます. それぞれの導出は @mukoyama2026 の本文と付録を参照してください.</span>
 <span id="cb13-822"><a href="#cb13-822" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-823"><a href="#cb13-823" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-824"><a href="#cb13-824" aria-hidden="true" tabindex="-1"></a>**労働者**</span>
@@ -3136,7 +3136,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-832"><a href="#cb13-832" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
 <span id="cb13-833"><a href="#cb13-833" aria-hidden="true" tabindex="-1"></a>$${#eq-bellman-worker-dmp-rbc}</span>
 <span id="cb13-834"><a href="#cb13-834" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-835"><a href="#cb13-835" aria-hidden="true" tabindex="-1"></a>導出の詳細は @azzimonti2025 の付録20.A.7 を参照してください.</span>
+<span id="cb13-835"><a href="#cb13-835" aria-hidden="true" tabindex="-1"></a>導出の詳細は @mukoyama2026 の付録20.A.7 を参照してください.</span>
 <span id="cb13-836"><a href="#cb13-836" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-837"><a href="#cb13-837" aria-hidden="true" tabindex="-1"></a>**企業**</span>
 <span id="cb13-838"><a href="#cb13-838" aria-hidden="true" tabindex="-1"></a></span>
@@ -3149,7 +3149,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-845"><a href="#cb13-845" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
 <span id="cb13-846"><a href="#cb13-846" aria-hidden="true" tabindex="-1"></a>$${#eq-bellman-firm-dmp-rbc}</span>
 <span id="cb13-847"><a href="#cb13-847" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-848"><a href="#cb13-848" aria-hidden="true" tabindex="-1"></a>導出の詳細は @azzimonti2025 の付録20.A.7 を参照してください. また, Free entry condition $V(X) = 0$ から,</span>
+<span id="cb13-848"><a href="#cb13-848" aria-hidden="true" tabindex="-1"></a>導出の詳細は @mukoyama2026 の付録20.A.7 を参照してください. また, Free entry condition $V(X) = 0$ から,</span>
 <span id="cb13-849"><a href="#cb13-849" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-850"><a href="#cb13-850" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb13-851"><a href="#cb13-851" aria-hidden="true" tabindex="-1"></a>\frac{\kappa}{\lambda_f(\theta(X))} = \int Q(z', X) J(X')\, dz'.</span>
@@ -3184,7 +3184,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-880"><a href="#cb13-880" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-881"><a href="#cb13-881" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calibration</span></span>
 <span id="cb13-882"><a href="#cb13-882" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-883"><a href="#cb13-883" aria-hidden="true" tabindex="-1"></a>モデルの一期間は DMPモデルと同じく1ヶ月とし, @tbl-dmp-params のパラメータをそのまま用います. それに加えて, @azzimonti2025 にならい, 次のように設定します.</span>
+<span id="cb13-883"><a href="#cb13-883" aria-hidden="true" tabindex="-1"></a>モデルの一期間は DMPモデルと同じく1ヶ月とし, @tbl-dmp-params のパラメータをそのまま用います. それに加えて, @mukoyama2026 にならい, 次のように設定します.</span>
 <span id="cb13-884"><a href="#cb13-884" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-885"><a href="#cb13-885" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>効用関数は対数効用 $\mathcal{U}(c) = \log c$ とする</span>
 <span id="cb13-886"><a href="#cb13-886" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>資本分配率は @cooley1995 の値 $\alpha = 0.4$ とする</span>
@@ -3202,11 +3202,11 @@ window._ojs.runtime.interpretFromScriptTags();
 <span id="cb13-898"><a href="#cb13-898" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb13-899"><a href="#cb13-899" aria-hidden="true" tabindex="-1"></a>\kappa = \frac{(1-\gamma) \chi \beta (\overline{y} - b)}{1 - \beta (1 - \sigma - \gamma \chi)}</span>
 <span id="cb13-900"><a href="#cb13-900" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb13-901"><a href="#cb13-901" aria-hidden="true" tabindex="-1"></a>が得られます. これは @eq-kappa-dmp で $\overline{z}$ を $\overline{y}$ に置き換え, $\lambda_f(\overline{\theta}) = \lambda_w(\overline{\theta}) = \chi$ としたものです.^<span class="co">[</span><span class="ot">@azzimonti2025 の付録20.A.8 の式では, $1 - \gamma$ が分母全体ではなく $\beta (1 - \sigma - \gamma \chi)$ だけを割る形になっています. その式に @tbl-dmp-params の値を代入すると $\kappa$ が負になるため, ここでは @eq-job-creation-dmp-rbc から導いた式を用います.</span><span class="co">]</span></span>
+<span id="cb13-901"><a href="#cb13-901" aria-hidden="true" tabindex="-1"></a>が得られます. これは @eq-kappa-dmp で $\overline{z}$ を $\overline{y}$ に置き換え, $\lambda_f(\overline{\theta}) = \lambda_w(\overline{\theta}) = \chi$ としたものです.^<span class="co">[</span><span class="ot">@mukoyama2026 の付録20.A.8 の式では, $1 - \gamma$ が分母全体ではなく $\beta (1 - \sigma - \gamma \chi)$ だけを割る形になっています. その式に @tbl-dmp-params の値を代入すると $\kappa$ が負になるため, ここでは @eq-job-creation-dmp-rbc から導いた式を用います.</span><span class="co">]</span></span>
 <span id="cb13-902"><a href="#cb13-902" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-903"><a href="#cb13-903" aria-hidden="true" tabindex="-1"></a><span class="fu">### Simulation</span></span>
 <span id="cb13-904"><a href="#cb13-904" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-905"><a href="#cb13-905" aria-hidden="true" tabindex="-1"></a>@azzimonti2025 は状態価格 $Q(z', X)$ と $\theta(X)$ を関数として反復計算する大域的な解法を用いていますが, ここではこれまでと同じく一次近似で解きます. 対数効用のもとでは, 状態価格は $Q(z', X) = \beta f(z' | z) c / c'$ です. したがって, 次期の変数 $x(X')$ に対する $\int Q(z', X) x(X') \, dz'$ は $\beta \mathbb{E}_t\left[(c_t / c_{t+1}) x_{t+1}\right]$ と書けて, Euler Equation と Job Creation Condition は次のようになります.</span>
+<span id="cb13-905"><a href="#cb13-905" aria-hidden="true" tabindex="-1"></a>@mukoyama2026 は状態価格 $Q(z', X)$ と $\theta(X)$ を関数として反復計算する大域的な解法を用いていますが, ここではこれまでと同じく一次近似で解きます. 対数効用のもとでは, 状態価格は $Q(z', X) = \beta f(z' | z) c / c'$ です. したがって, 次期の変数 $x(X')$ に対する $\int Q(z', X) x(X') \, dz'$ は $\beta \mathbb{E}_t\left[(c_t / c_{t+1}) x_{t+1}\right]$ と書けて, Euler Equation と Job Creation Condition は次のようになります.</span>
 <span id="cb13-906"><a href="#cb13-906" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb13-907"><a href="#cb13-907" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
 <span id="cb13-908"><a href="#cb13-908" aria-hidden="true" tabindex="-1"></a>\frac{1}{c_t} &amp;= \beta \mathbb{E}_t\left[\frac{1 + r_{t+1} - \delta}{c_{t+1}}\right], <span class="sc">\\</span></span>

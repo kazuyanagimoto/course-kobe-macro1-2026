@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-183584af5f11c80cca34335377750233.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b52aaba0d90d174a483f441e6af39605.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-69074854d97fca00bafd7d4552874c7c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-b52aaba0d90d174a483f441e6af39605.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0a17d74de3e2855496f3358e4683a55c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-dc8a61fea3e32b01da0872cf4f7ae2b9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0a17d74de3e2855496f3358e4683a55c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -389,7 +389,7 @@ window.Quarto = {
 \text{RBC Model} = \text{Ramsey Model} + \text{Stochastic TFP}.
 \]</span></p>
 <p>RBCモデルへの主要な貢献に対してKydlandとPrescottが2004年にノーベル経済学賞を受賞しています (<a href="#fig-nobel-2004" class="quarto-xref">図&nbsp;<span>2.1</span></a>).</p>
-<div id="fig-nobel-2004" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-align="center" data-fig-notes="[NobelPrize.org](https://www.nobelprize.org/prizes/economic-sciences/2004/summary/).">
+<div id="fig-nobel-2004" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes-title="出典:" data-fig-notes="[NobelPrize.org](https://www.nobelprize.org/prizes/economic-sciences/2004/summary/).">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nobel-2004-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="./static/img/02-rbc/nobel2004.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="図&nbsp;2.1: 2004年のノーベル経済学賞NobelPrize.org."><img src="./static/img/02-rbc/nobel2004.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></a>
@@ -580,7 +580,7 @@ window.Quarto = {
 </section>
 <section id="景気循環統計" class="level3" data-number="2.2.3">
 <h3 data-number="2.2.3" class="anchored" data-anchor-id="景気循環統計"><span class="header-section-number">2.2.3</span> 景気循環統計</h3>
-<p>RBCモデルの研究では, 景気循環の特徴を定量的に評価するために, 2次モーメントを計算します. 具体的には, 各経済変数の標準偏差, 自己相関係数, 相関係数を計算します. (1次モーメントである平均は, トレンド成分を除去した後はゼロになるため, 特に計算する必要はありません.) ここでは時系列データに対して, 対数をとりHPフィルターを適用した後に, 各経済変数の2次モーメントを計算します. 用いるのは 1948I-2026III のアメリカ四半期データです.</p>
+<p>RBCモデルの研究では, 景気循環の特徴を定量的に評価するために, 2次モーメントを計算します. 具体的には, 各経済変数の標準偏差, 自己相関係数, 相関係数を計算します. (1次モーメントである平均は, トレンド成分を除去した後はゼロになるため, 特に計算する必要はありません.) 観測できるのは1本の時系列だけなので, その標本モーメントを分布のモーメントとみなすには, 循環成分が定常かつエルゴード的である必要があります (<a href="a2-foundation.html#sec-ar1-ergodicity" class="quarto-xref"><span>B.1.2</span></a>節). ここでは時系列データに対して, 対数をとりHPフィルターを適用した後に, 各経済変数の2次モーメントを計算します. 用いるのは 1948I-2026III のアメリカ四半期データです.</p>
 <details class="code-fold">
 <summary>コード</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>vars_data <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
@@ -831,7 +831,7 @@ U_{1}(c, 1 - n) = \beta \mathbb{E}[(z' F_{1}(k', n') + 1 - \delta)U_{1}(c', 1 - 
 <section id="標準的なパラメータの導出" class="level3" data-number="2.4.2">
 <h3 data-number="2.4.2" class="anchored" data-anchor-id="標準的なパラメータの導出"><span class="header-section-number">2.4.2</span> 標準的なパラメータの導出</h3>
 <p>RBCモデルやその派生となるモデルも上記のパラメータ値が使われることが多いですが, これらのパラメータの導出方法を知っておくことは重要です.</p>
-<p>この章のシミュレーションでは, <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> の方法に従いつつ, できるだけデータから値を決めます. <span class="math inline">\(\beta\)</span> と <span class="math inline">\(\delta\)</span> は <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> と同じ値 (<a href="#tbl-rbc-parameters" class="quarto-xref">表&nbsp;<span>2.2</span></a> の <span class="citation" data-cites="prescott1986">Prescott (<a href="references.html#ref-prescott1986" role="doc-biblioref">1986</a>)</span> の値と同じ) を用い, <span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\rho_z\)</span>, <span class="math inline">\(\sigma_z\)</span> はアメリカのデータから, <span class="math inline">\(\phi\)</span> はモデルの steady state から, 以下の各項で計算します. 値は R のリスト <code>calib</code> にまとめていき, 以下のコードではここから値を取り出します.</p>
+<p>この章のシミュレーションでは, <span class="citation" data-cites="mitman2026">Mitman (<a href="references.html#ref-mitman2026" role="doc-biblioref">2026</a>)</span> の方法に従いつつ, できるだけデータから値を決めます. <span class="math inline">\(\beta\)</span> と <span class="math inline">\(\delta\)</span> は <span class="citation" data-cites="mitman2026">Mitman (<a href="references.html#ref-mitman2026" role="doc-biblioref">2026</a>)</span> と同じ値 (<a href="#tbl-rbc-parameters" class="quarto-xref">表&nbsp;<span>2.2</span></a> の <span class="citation" data-cites="prescott1986">Prescott (<a href="references.html#ref-prescott1986" role="doc-biblioref">1986</a>)</span> の値と同じ) を用い, <span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\rho_z\)</span>, <span class="math inline">\(\sigma_z\)</span> はアメリカのデータから, <span class="math inline">\(\phi\)</span> はモデルの steady state から, 以下の各項で計算します. 値は R のリスト <code>calib</code> にまとめていき, 以下のコードではここから値を取り出します.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>calib <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">beta =</span> <span class="fl">0.99</span>, <span class="at">delta =</span> <span class="fl">0.025</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>calib_years <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1954</span>, <span class="dv">2019</span>) <span class="co"># sample of the values computed from data</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
@@ -906,7 +906,7 @@ w = \frac{\partial Y}{\partial N} = (1 - \alpha) \frac{Y}{N}.
 </section>
 <section id="資本の減耗率-delta" class="level4">
 <h4 class="anchored" data-anchor-id="資本の減耗率-delta">資本の減耗率 <span class="math inline">\(\delta\)</span></h4>
-<p>資本減耗率は <span class="citation" data-cites="kydland1982">Kydland and Prescott (<a href="references.html#ref-kydland1982" role="doc-biblioref">1982</a>)</span> が設定した年率 <span class="math inline">\(0.1\)</span> (四半期換算で <span class="math inline">\(0.025\)</span>) が用いられることが多く, <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> も恒久棚卸法で推定される典型的な値として四半期 <span class="math inline">\(0.025\)</span> を挙げています. ここでもこの値を用います.</p>
+<p>資本減耗率は <span class="citation" data-cites="kydland1982">Kydland and Prescott (<a href="references.html#ref-kydland1982" role="doc-biblioref">1982</a>)</span> が設定した年率 <span class="math inline">\(0.1\)</span> (四半期換算で <span class="math inline">\(0.025\)</span>) が用いられることが多く, <span class="citation" data-cites="mitman2026">Mitman (<a href="references.html#ref-mitman2026" role="doc-biblioref">2026</a>)</span> も恒久棚卸法で推定される典型的な値として四半期 <span class="math inline">\(0.025\)</span> を挙げています. ここでもこの値を用います.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1019,7 +1019,7 @@ u(c, l) = (1-\phi) \log c + \phi \log l.
 <pre><code>[1] 0.629249</code></pre>
 </div>
 </div>
-<p>steady state では <span class="math inline">\(k/y \approx\)</span> 10.90 (四半期), <span class="math inline">\(c/y \approx\)</span> 0.727 となり, <span class="math inline">\(\phi \approx\)</span> 0.6292 が得られます. この値は <span class="citation" data-cites="prescott1986">Prescott (<a href="references.html#ref-prescott1986" role="doc-biblioref">1986</a>)</span> や <span class="citation" data-cites="cooley1995">Cooley and Prescott (<a href="references.html#ref-cooley1995" role="doc-biblioref">1995</a>)</span> の値 (<a href="#tbl-rbc-parameters" class="quarto-xref">表&nbsp;<span>2.2</span></a>) に近い値です. <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> も労働時間 <span class="math inline">\(1/3\)</span> を目標に同じ方法で <span class="math inline">\(\phi\)</span> を決めていて, <span class="math inline">\(\alpha = 0.36\)</span> のもとで <span class="math inline">\(\phi = 0.6325\)</span> を得ています. ここでは <span class="math inline">\(\alpha\)</span> をデータから決めたので, <span class="math inline">\(\phi\)</span> も少し違う値になります.</p>
+<p>steady state では <span class="math inline">\(k/y \approx\)</span> 10.90 (四半期), <span class="math inline">\(c/y \approx\)</span> 0.727 となり, <span class="math inline">\(\phi \approx\)</span> 0.6292 が得られます. この値は <span class="citation" data-cites="prescott1986">Prescott (<a href="references.html#ref-prescott1986" role="doc-biblioref">1986</a>)</span> や <span class="citation" data-cites="cooley1995">Cooley and Prescott (<a href="references.html#ref-cooley1995" role="doc-biblioref">1995</a>)</span> の値 (<a href="#tbl-rbc-parameters" class="quarto-xref">表&nbsp;<span>2.2</span></a>) に近い値です. <span class="citation" data-cites="mitman2026">Mitman (<a href="references.html#ref-mitman2026" role="doc-biblioref">2026</a>)</span> も労働時間 <span class="math inline">\(1/3\)</span> を目標に <span class="math inline">\(\phi\)</span> を決めていて (<span class="math inline">\(y/c\)</span> にはデータの平均を使うとしています), <span class="math inline">\(\alpha = 0.36\)</span> のもとで <span class="math inline">\(\phi = 0.6325\)</span> を得ています. ここでは <span class="math inline">\(\alpha\)</span> をデータから決めたので, <span class="math inline">\(\phi\)</span> も少し違う値になります.</p>
 <p>なお, この <span class="math inline">\(c/y\)</span> は <span class="citation" data-cites="cooley1995">Cooley and Prescott (<a href="references.html#ref-cooley1995" role="doc-biblioref">1995</a>)</span> の値に近いですが, <a href="#fig-ratio-cons-gdp" class="quarto-xref">図&nbsp;<span>2.12</span></a> のデータと比べるとやや大きい値です.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
 <div class="cell">
 <details class="code-fold">
@@ -1047,7 +1047,7 @@ u(c, l) = (1-\phi) \log c + \phi \log l.
 <p>生産関数の関数形から次の関係式が導けます.</p>
 <p><span class="math display">\[
 \log z_t = \log y_t - \alpha \log k_t - (1-\alpha) \log n_t.
-\]</span> このように産出と投入から逆算した TFP をソロー残差 (Solow residual) と呼びます. 産出 <span class="math inline">\(y_t\)</span> (実質GDP) と労働 <span class="math inline">\(n_t\)</span> (労働時間) には四半期のデータがありますが, 資本 <span class="math inline">\(k_t\)</span> の四半期のデータはありません. そこで, <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> で説明されている恒久棚卸法 (perpetual inventory method) で資本の系列を作ります. 最初の期の資本 <span class="math inline">\(k_0\)</span> を決め, 投資のデータと減耗率 <span class="math inline">\(\delta\)</span> を使って, 資本蓄積式 <span class="math inline">\(k_{t+1} = (1-\delta) k_t + i_t\)</span> で先へ計算していく方法です.</p>
+\]</span> このように産出と投入から逆算した TFP をソロー残差 (Solow residual) と呼びます. 産出 <span class="math inline">\(y_t\)</span> (実質GDP) と労働 <span class="math inline">\(n_t\)</span> (労働時間) には四半期のデータがありますが, 資本 <span class="math inline">\(k_t\)</span> の四半期のデータはありません. そこで, <span class="citation" data-cites="mitman2026">Mitman (<a href="references.html#ref-mitman2026" role="doc-biblioref">2026</a>)</span> で説明されている恒久棚卸法 (perpetual inventory method) で資本の系列を作ります. 最初の期の資本 <span class="math inline">\(k_0\)</span> を決め, 投資のデータと減耗率 <span class="math inline">\(\delta\)</span> を使って, 資本蓄積式 <span class="math inline">\(k_{t+1} = (1-\delta) k_t + i_t\)</span> で先へ計算していく方法です.</p>
 <p>初期値 <span class="math inline">\(k_0\)</span> は, データの始まる時点で経済が balanced growth path 上にあったと仮定して決めます. 投資と資本が同じ率 <span class="math inline">\(g\)</span> で成長していれば <span class="math inline">\(k_1 = (1+g) k_0\)</span> なので, 資本蓄積式は <span class="math inline">\((1+g) k_0 = (1-\delta) k_0 + i_0\)</span> となり,</p>
 <p><span class="math display">\[
 k_0 = \frac{i_0}{g + \delta}
@@ -1127,7 +1127,7 @@ k_0 = \frac{i_0}{g + \delta}
 </div>
 </div>
 </div>
-<p>推定値は <span class="math inline">\(\rho_z \approx\)</span> 0.967, <span class="math inline">\(\sigma_z \approx\)</span> 0.0063 で, <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> が戦後のデータでの典型的な推定値として挙げる <span class="math inline">\(\rho_z = 0.95\)</span>, <span class="math inline">\(\sigma_z = 0.007\)</span> に近い値です. 資本の初期値 <span class="math inline">\(k_0\)</span> を半分や2倍にしても, <span class="math inline">\(\rho_z\)</span> はそれぞれ 0.959, 0.972 で, 初期値の決め方にはほとんど左右されません. 一方, <a href="#fig-solow-residual" class="quarto-xref">図&nbsp;<span>2.13</span></a> のように線形トレンドからの乖離には数十年単位の長い波 (1970年代以降の生産性の伸びの鈍化など) も含まれていて, 推定値はトレンドの除き方で変わります. 線形トレンドの代わりに HP フィルター (<span class="math inline">\(\lambda = 1600\)</span>) でトレンドを除くと, <span class="math inline">\(\rho_z\)</span> は 0.76 程度まで小さくなります. HP フィルターは, 持続的な変動の一部もトレンドとして取り除いてしまうからです.</p>
+<p>推定値は <span class="math inline">\(\rho_z \approx\)</span> 0.967, <span class="math inline">\(\sigma_z \approx\)</span> 0.0063 で, <span class="citation" data-cites="mitman2026">Mitman (<a href="references.html#ref-mitman2026" role="doc-biblioref">2026</a>)</span> が戦後のデータでの典型的な推定値として挙げる <span class="math inline">\(\rho_z = 0.95\)</span>, <span class="math inline">\(\sigma_z = 0.007\)</span> に近い値です. 資本の初期値 <span class="math inline">\(k_0\)</span> を半分や2倍にしても, <span class="math inline">\(\rho_z\)</span> はそれぞれ 0.959, 0.972 で, 初期値の決め方にはほとんど左右されません. 一方, <a href="#fig-solow-residual" class="quarto-xref">図&nbsp;<span>2.13</span></a> のように線形トレンドからの乖離には数十年単位の長い波 (1970年代以降の生産性の伸びの鈍化など) も含まれていて, 推定値はトレンドの除き方で変わります. 線形トレンドの代わりに HP フィルター (<span class="math inline">\(\lambda = 1600\)</span>) でトレンドを除くと, <span class="math inline">\(\rho_z\)</span> は 0.76 程度まで小さくなります. HP フィルターは, 持続的な変動の一部もトレンドとして取り除いてしまうからです.</p>
 </section>
 <section id="この章で用いる値" class="level4">
 <h4 class="anchored" data-anchor-id="この章で用いる値">この章で用いる値</h4>
@@ -1704,7 +1704,7 @@ z 1.000  0.000</code></pre>
 </section>
 <section id="労働供給の弾力性" class="level4">
 <h4 class="anchored" data-anchor-id="労働供給の弾力性">労働供給の弾力性</h4>
-<p>モデルが現実的な労働時間の変動を生み出すには, 異時点間の労働供給の代替弾力性が, ミクロ実証研究の示す値よりはるかに大きい必要があります.</p>
+<p>モデルが現実的な労働時間の変動を生み出すには, 異時点間の労働供給の代替弾力性 (Frisch 弾力性) が, ミクロ実証研究の示す値よりはるかに大きい必要があります (<a href="a2-foundation.html#sec-labor-dynamic" class="quarto-xref"><span>B.2.2</span></a>節).</p>
 </section>
 <section id="失業の不在" class="level4">
 <h4 class="anchored" data-anchor-id="失業の不在">失業の不在</h4>
@@ -1721,9 +1721,6 @@ z 1.000  0.000</code></pre>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-andolfatto1996" class="csl-entry" role="listitem">
 Andolfatto, David. 1996. <span>“Business Cycles and Labor-Market Search”</span>. <em>American Economic Review</em> 86 (1): 112–32. <a href="https://www.jstor.org/stable/2118258">https://www.jstor.org/stable/2118258</a>.
-</div>
-<div id="ref-azzimonti2025" class="csl-entry" role="listitem">
-Azzimonti, Marina, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. 2025. <em>Macroeconomics</em>.
 </div>
 <div id="ref-baxter1999" class="csl-entry" role="listitem">
 Baxter, Marianne, and Robert G. King. 1999. <span>“Measuring Business Cycles: Approximate Band-Pass Filters for Economic Time Series”</span>. <em>Review of Economics and Statistics</em> 81 (4): 575–93. <a href="https://doi.org/10.1162/003465399558454">https://doi.org/10.1162/003465399558454</a>.
@@ -1749,6 +1746,9 @@ Lucas, Robert E. 1977. <span>“Understanding Business Cycles”</span>. <em>Car
 <div id="ref-merz1995" class="csl-entry" role="listitem">
 Merz, Monika. 1995. <span>“Search in the Labor Market and the Real Business Cycle”</span>. <em>Journal of Monetary Economics</em> 36 (2): 269–300. <a href="https://doi.org/10.1016/0304-3932(95)01216-8">https://doi.org/10.1016/0304-3932(95)01216-8</a>.
 </div>
+<div id="ref-mitman2026" class="csl-entry" role="listitem">
+Mitman, Kurt. 2026. <span>“Real Business Cycles”</span>. In <em>Macroeconomics</em>, 1番目 ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <a href="https://doi.org/10.1093/oso/9780197836019.003.0014">https://doi.org/10.1093/oso/9780197836019.003.0014</a>.
+</div>
 <div id="ref-prescott1986" class="csl-entry" role="listitem">
 Prescott, Edward C. 1986. <span>“Theory Ahead of Business Cycle Measurement”</span>. <em>Quarterly Review</em> 10 (4): 1–16. <a href="https://doi.org/10.21034/qr.1042">https://doi.org/10.21034/qr.1042</a>.
 </div>
@@ -1764,7 +1764,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. <span>“On Adjusting the Hodrick-Presc
 <ol>
 <li id="fn1"><p> 年次データには <span class="math inline">\(\lambda = 6.25\)</span> も用いられる. <span class="citation" data-cites="ravn2002">Ravn and Uhlig (<a href="references.html#ref-ravn2002" role="doc-biblioref">2002</a>)</span> は, 観測頻度を変えるときは <span class="math inline">\(\lambda\)</span> を頻度の比の4乗で調整すべきであることを示し, 四半期の <span class="math inline">\(1600\)</span> に対応する年次の値として <span class="math inline">\(1600/4^4 = 6.25\)</span> を提案した. アメリカの実質GDPでは, 年次データに <span class="math inline">\(\lambda = 6.25\)</span> を用いたトレンドと, 四半期データに <span class="math inline">\(\lambda = 1600\)</span> を用いたトレンドがほぼ一致する.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p> <span class="citation" data-cites="cooley1995">Cooley and Prescott (<a href="references.html#ref-cooley1995" role="doc-biblioref">1995, 17–18</a>)</span> は, モデルの資本に合わせて, 民間の固定資本 (住宅を含む) に耐久消費財, 政府資本, 在庫, 土地を加えた広い資本ストックと, それに対応する広い投資 (総固定投資, 耐久消費財の購入, 政府投資, 在庫投資, 純輸出) を用いている. 0.076 はこの2つの年率の比だが, 計算の詳細は示されていない <span class="citation" data-cites="cooley1995">(<a href="references.html#ref-cooley1995" role="doc-biblioref">Cooley and Prescott 1995, 21</a>)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p> <span class="citation" data-cites="king1988">King et al. (<a href="references.html#ref-king1988" role="doc-biblioref">1988</a>, eq. 2.8)</span> は <span class="math inline">\(\frac{1}{1-\sigma} c^{1-\sigma} v(l)\)</span> と書いていますが, <span class="math inline">\(v\)</span> を取り替えれば <a href="#prp-kpr" class="quarto-xref">命題&nbsp;<span>2.1</span></a> と同じ形です. ここでは <span class="citation" data-cites="azzimonti2025">Azzimonti et al. (<a href="references.html#ref-azzimonti2025" role="doc-biblioref">2025</a>)</span> と同じ書き方をしています.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p> <span class="citation" data-cites="king1988">King et al. (<a href="references.html#ref-king1988" role="doc-biblioref">1988</a>, eq. 2.8)</span> は <span class="math inline">\(\frac{1}{1-\sigma} c^{1-\sigma} v(l)\)</span> と書いていますが, <span class="math inline">\(v\)</span> を取り替えれば <a href="#prp-kpr" class="quarto-xref">命題&nbsp;<span>2.1</span></a> と同じ形です. ここでは <span class="citation" data-cites="mitman2026">Mitman (<a href="references.html#ref-mitman2026" role="doc-biblioref">2026</a>)</span> と同じ書き方をしています.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>Prescott の主張する消費と余暇の代替弾力性がおおよそ1であるという点も満たしている.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p> ここでは簡易的にGDPに対する個人消費の割合を示していますが, 政府支出も民間に還元されていると考えられるため, 政府消費も含める必要があります. また, <span class="citation" data-cites="cooley1995">Cooley and Prescott (<a href="references.html#ref-cooley1995" role="doc-biblioref">1995</a>)</span> では民間の耐久財消費を投資として扱うなど, モデル上の定義に合わせるために, 細かい調整が行われています.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn6"><p> ここでは, モデルを書いた変数のまま (TFP 以外は水準のまま) 線形化しています. 第<a href="01-linearization.html" class="quarto-xref"><span>1</span></a>章で説明した対数線形化 (対数をとってから線形化する) とは変数の取り方が違うだけで, 同じ一次近似です. 実際, 水準の乖離を steady state の値で割ったものは, 対数線形化での乖離と一致します.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
@@ -2518,7 +2518,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. <span>“On Adjusting the Hodrick-Presc
 <span id="cb34-211"><a href="#cb34-211" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-212"><a href="#cb34-212" aria-hidden="true" tabindex="-1"></a><span class="fu">### 景気循環統計</span></span>
 <span id="cb34-213"><a href="#cb34-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-214"><a href="#cb34-214" aria-hidden="true" tabindex="-1"></a>RBCモデルの研究では, 景気循環の特徴を定量的に評価するために, 2次モーメントを計算します. 具体的には, 各経済変数の標準偏差, 自己相関係数, 相関係数を計算します. (1次モーメントである平均は, トレンド成分を除去した後はゼロになるため, 特に計算する必要はありません.) ここでは時系列データに対して, 対数をとりHPフィルターを適用した後に, 各経済変数の2次モーメントを計算します. 用いるのは <span class="in">`{r} sample_period`</span> のアメリカ四半期データです.</span>
+<span id="cb34-214"><a href="#cb34-214" aria-hidden="true" tabindex="-1"></a>RBCモデルの研究では, 景気循環の特徴を定量的に評価するために, 2次モーメントを計算します. 具体的には, 各経済変数の標準偏差, 自己相関係数, 相関係数を計算します. (1次モーメントである平均は, トレンド成分を除去した後はゼロになるため, 特に計算する必要はありません.) 観測できるのは1本の時系列だけなので, その標本モーメントを分布のモーメントとみなすには, 循環成分が定常かつエルゴード的である必要があります (@sec-ar1-ergodicity). ここでは時系列データに対して, 対数をとりHPフィルターを適用した後に, 各経済変数の2次モーメントを計算します. 用いるのは <span class="in">`{r} sample_period`</span> のアメリカ四半期データです.</span>
 <span id="cb34-215"><a href="#cb34-215" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-218"><a href="#cb34-218" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb34-219"><a href="#cb34-219" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
@@ -2673,7 +2673,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. <span>“On Adjusting the Hodrick-Presc
 <span id="cb34-368"><a href="#cb34-368" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-369"><a href="#cb34-369" aria-hidden="true" tabindex="-1"></a>RBCモデルやその派生となるモデルも上記のパラメータ値が使われることが多いですが, これらのパラメータの導出方法を知っておくことは重要です.</span>
 <span id="cb34-370"><a href="#cb34-370" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-371"><a href="#cb34-371" aria-hidden="true" tabindex="-1"></a>この章のシミュレーションでは, @azzimonti2025 の方法に従いつつ, できるだけデータから値を決めます. $\beta$ と $\delta$ は @azzimonti2025 と同じ値 (@tbl-rbc-parameters の @prescott1986 の値と同じ) を用い, $\alpha$, $\rho_z$, $\sigma_z$ はアメリカのデータから, $\phi$ はモデルの steady state から, 以下の各項で計算します. 値は R のリスト <span class="in">`calib`</span> にまとめていき, 以下のコードではここから値を取り出します.</span>
+<span id="cb34-371"><a href="#cb34-371" aria-hidden="true" tabindex="-1"></a>この章のシミュレーションでは, @mitman2026 の方法に従いつつ, できるだけデータから値を決めます. $\beta$ と $\delta$ は @mitman2026 と同じ値 (@tbl-rbc-parameters の @prescott1986 の値と同じ) を用い, $\alpha$, $\rho_z$, $\sigma_z$ はアメリカのデータから, $\phi$ はモデルの steady state から, 以下の各項で計算します. 値は R のリスト <span class="in">`calib`</span> にまとめていき, 以下のコードではここから値を取り出します.</span>
 <span id="cb34-372"><a href="#cb34-372" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-375"><a href="#cb34-375" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb34-376"><a href="#cb34-376" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: calib-rbc</span></span>
@@ -2739,7 +2739,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. <span>“On Adjusting the Hodrick-Presc
 <span id="cb34-440"><a href="#cb34-440" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-441"><a href="#cb34-441" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 資本の減耗率 $\delta$</span></span>
 <span id="cb34-442"><a href="#cb34-442" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-443"><a href="#cb34-443" aria-hidden="true" tabindex="-1"></a>資本減耗率は @kydland1982 が設定した年率 $0.1$ (四半期換算で $0.025$) が用いられることが多く, @azzimonti2025 も恒久棚卸法で推定される典型的な値として四半期 $0.025$ を挙げています. ここでもこの値を用います.</span>
+<span id="cb34-443"><a href="#cb34-443" aria-hidden="true" tabindex="-1"></a>資本減耗率は @kydland1982 が設定した年率 $0.1$ (四半期換算で $0.025$) が用いられることが多く, @mitman2026 も恒久棚卸法で推定される典型的な値として四半期 $0.025$ を挙げています. ここでもこの値を用います.</span>
 <span id="cb34-444"><a href="#cb34-444" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-445"><a href="#cb34-445" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true" title="@cooley1995 による減耗率"}</span>
 <span id="cb34-446"><a href="#cb34-446" aria-hidden="true" tabindex="-1"></a></span>
@@ -2800,7 +2800,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. <span>“On Adjusting the Hodrick-Presc
 <span id="cb34-503"><a href="#cb34-503" aria-hidden="true" tabindex="-1"></a><span class="fu">## KPR型効用関数 [@king1988]</span></span>
 <span id="cb34-504"><a href="#cb34-504" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-505"><a href="#cb34-505" aria-hidden="true" tabindex="-1"></a>時間について分離可能な効用 $\sum_{t=0}^{\infty} \beta^t u(c_t, l_t)$ を持つ家計を考える. 労働増大的な技術進歩によって消費と実質賃金が一定率で成長し, 余暇 $l$ (したがって労働時間) が一定であるような balanced growth path が均衡となるためには, 1期あたりの効用関数は次の形でなければならない.^[</span>
-<span id="cb34-506"><a href="#cb34-506" aria-hidden="true" tabindex="-1"></a>  @king1988 <span class="co">[</span><span class="ot">eq. 2.8</span><span class="co">]</span> は $\frac{1}{1-\sigma} c^{1-\sigma} v(l)$ と書いていますが, $v$ を取り替えれば @prp-kpr と同じ形です. ここでは @azzimonti2025 と同じ書き方をしています.</span>
+<span id="cb34-506"><a href="#cb34-506" aria-hidden="true" tabindex="-1"></a>  @king1988 <span class="co">[</span><span class="ot">eq. 2.8</span><span class="co">]</span> は $\frac{1}{1-\sigma} c^{1-\sigma} v(l)$ と書いていますが, $v$ を取り替えれば @prp-kpr と同じ形です. ここでは @mitman2026 と同じ書き方をしています.</span>
 <span id="cb34-507"><a href="#cb34-507" aria-hidden="true" tabindex="-1"></a>]</span>
 <span id="cb34-508"><a href="#cb34-508" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-509"><a href="#cb34-509" aria-hidden="true" tabindex="-1"></a>$$</span>
@@ -2853,7 +2853,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. <span>“On Adjusting the Hodrick-Presc
 <span id="cb34-558"><a href="#cb34-558" aria-hidden="true" tabindex="-1"></a>calib<span class="sc">$</span>phi</span>
 <span id="cb34-559"><a href="#cb34-559" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb34-560"><a href="#cb34-560" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-561"><a href="#cb34-561" aria-hidden="true" tabindex="-1"></a>steady state では $k/y \approx$ <span class="in">`{r} sprintf("%.2f", k_y)`</span> (四半期), $c/y \approx$ <span class="in">`{r} sprintf("%.3f", c_y)`</span> となり, $\phi \approx$ <span class="in">`{r} sprintf("%.4f", calib$phi)`</span> が得られます. この値は @prescott1986 や @cooley1995 の値 (@tbl-rbc-parameters) に近い値です. @azzimonti2025 も労働時間 $1/3$ を目標に同じ方法で $\phi$ を決めていて, $\alpha = 0.36$ のもとで $\phi = 0.6325$ を得ています. ここでは $\alpha$ をデータから決めたので, $\phi$ も少し違う値になります.</span>
+<span id="cb34-561"><a href="#cb34-561" aria-hidden="true" tabindex="-1"></a>steady state では $k/y \approx$ <span class="in">`{r} sprintf("%.2f", k_y)`</span> (四半期), $c/y \approx$ <span class="in">`{r} sprintf("%.3f", c_y)`</span> となり, $\phi \approx$ <span class="in">`{r} sprintf("%.4f", calib$phi)`</span> が得られます. この値は @prescott1986 や @cooley1995 の値 (@tbl-rbc-parameters) に近い値です. @mitman2026 も労働時間 $1/3$ を目標に $\phi$ を決めていて ($y/c$ にはデータの平均を使うとしています), $\alpha = 0.36$ のもとで $\phi = 0.6325$ を得ています. ここでは $\alpha$ をデータから決めたので, $\phi$ も少し違う値になります.</span>
 <span id="cb34-562"><a href="#cb34-562" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-563"><a href="#cb34-563" aria-hidden="true" tabindex="-1"></a>なお, この $c/y$ は @cooley1995 の値に近いですが, @fig-ratio-cons-gdp のデータと比べるとやや大きい値です.^[</span>
 <span id="cb34-564"><a href="#cb34-564" aria-hidden="true" tabindex="-1"></a>    ここでは簡易的にGDPに対する個人消費の割合を示していますが, 政府支出も民間に還元されていると考えられるため, 政府消費も含める必要があります. また, @cooley1995 では民間の耐久財消費を投資として扱うなど, モデル上の定義に合わせるために, 細かい調整が行われています.</span>
@@ -2878,7 +2878,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. <span>“On Adjusting the Hodrick-Presc
 <span id="cb34-585"><a href="#cb34-585" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb34-586"><a href="#cb34-586" aria-hidden="true" tabindex="-1"></a>\log z_t = \log y_t - \alpha \log k_t - (1-\alpha) \log n_t.</span>
 <span id="cb34-587"><a href="#cb34-587" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb34-588"><a href="#cb34-588" aria-hidden="true" tabindex="-1"></a>このように産出と投入から逆算した TFP をソロー残差 (Solow residual) と呼びます. 産出 $y_t$ (実質GDP) と労働 $n_t$ (労働時間) には四半期のデータがありますが, 資本 $k_t$ の四半期のデータはありません. そこで, @azzimonti2025 で説明されている恒久棚卸法 (perpetual inventory method) で資本の系列を作ります. 最初の期の資本 $k_0$ を決め, 投資のデータと減耗率 $\delta$ を使って, 資本蓄積式 $k_{t+1} = (1-\delta) k_t + i_t$ で先へ計算していく方法です.</span>
+<span id="cb34-588"><a href="#cb34-588" aria-hidden="true" tabindex="-1"></a>このように産出と投入から逆算した TFP をソロー残差 (Solow residual) と呼びます. 産出 $y_t$ (実質GDP) と労働 $n_t$ (労働時間) には四半期のデータがありますが, 資本 $k_t$ の四半期のデータはありません. そこで, @mitman2026 で説明されている恒久棚卸法 (perpetual inventory method) で資本の系列を作ります. 最初の期の資本 $k_0$ を決め, 投資のデータと減耗率 $\delta$ を使って, 資本蓄積式 $k_{t+1} = (1-\delta) k_t + i_t$ で先へ計算していく方法です.</span>
 <span id="cb34-589"><a href="#cb34-589" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-590"><a href="#cb34-590" aria-hidden="true" tabindex="-1"></a>初期値 $k_0$ は, データの始まる時点で経済が balanced growth path 上にあったと仮定して決めます. 投資と資本が同じ率 $g$ で成長していれば $k_1 = (1+g) k_0$ なので, 資本蓄積式は $(1+g) k_0 = (1-\delta) k_0 + i_0$ となり,</span>
 <span id="cb34-591"><a href="#cb34-591" aria-hidden="true" tabindex="-1"></a></span>
@@ -2953,7 +2953,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. <span>“On Adjusting the Hodrick-Presc
 <span id="cb34-664"><a href="#cb34-664" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"% deviation from trend"</span>)</span>
 <span id="cb34-665"><a href="#cb34-665" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb34-666"><a href="#cb34-666" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-667"><a href="#cb34-667" aria-hidden="true" tabindex="-1"></a>推定値は $\rho_z \approx$ <span class="in">`{r} sprintf("%.3f", calib$rho_z)`</span>, $\sigma_z \approx$ <span class="in">`{r} sprintf("%.4f", calib$sigma_z)`</span> で, @azzimonti2025 が戦後のデータでの典型的な推定値として挙げる $\rho_z = 0.95$, $\sigma_z = 0.007$ に近い値です. 資本の初期値 $k_0$ を半分や2倍にしても, $\rho_z$ はそれぞれ <span class="in">`{r} sprintf("%.3f", rho_k0_half)`</span>, <span class="in">`{r} sprintf("%.3f", rho_k0_double)`</span> で, 初期値の決め方にはほとんど左右されません. 一方, @fig-solow-residual のように線形トレンドからの乖離には数十年単位の長い波 (1970年代以降の生産性の伸びの鈍化など) も含まれていて, 推定値はトレンドの除き方で変わります. 線形トレンドの代わりに HP フィルター ($\lambda = 1600$) でトレンドを除くと, $\rho_z$ は <span class="in">`{r} sprintf("%.2f", rho_hp)`</span> 程度まで小さくなります. HP フィルターは, 持続的な変動の一部もトレンドとして取り除いてしまうからです.</span>
+<span id="cb34-667"><a href="#cb34-667" aria-hidden="true" tabindex="-1"></a>推定値は $\rho_z \approx$ <span class="in">`{r} sprintf("%.3f", calib$rho_z)`</span>, $\sigma_z \approx$ <span class="in">`{r} sprintf("%.4f", calib$sigma_z)`</span> で, @mitman2026 が戦後のデータでの典型的な推定値として挙げる $\rho_z = 0.95$, $\sigma_z = 0.007$ に近い値です. 資本の初期値 $k_0$ を半分や2倍にしても, $\rho_z$ はそれぞれ <span class="in">`{r} sprintf("%.3f", rho_k0_half)`</span>, <span class="in">`{r} sprintf("%.3f", rho_k0_double)`</span> で, 初期値の決め方にはほとんど左右されません. 一方, @fig-solow-residual のように線形トレンドからの乖離には数十年単位の長い波 (1970年代以降の生産性の伸びの鈍化など) も含まれていて, 推定値はトレンドの除き方で変わります. 線形トレンドの代わりに HP フィルター ($\lambda = 1600$) でトレンドを除くと, $\rho_z$ は <span class="in">`{r} sprintf("%.2f", rho_hp)`</span> 程度まで小さくなります. HP フィルターは, 持続的な変動の一部もトレンドとして取り除いてしまうからです.</span>
 <span id="cb34-668"><a href="#cb34-668" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-669"><a href="#cb34-669" aria-hidden="true" tabindex="-1"></a><span class="fu">#### この章で用いる値</span></span>
 <span id="cb34-670"><a href="#cb34-670" aria-hidden="true" tabindex="-1"></a></span>
@@ -3377,7 +3377,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. <span>“On Adjusting the Hodrick-Presc
 <span id="cb34-1110"><a href="#cb34-1110" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-1111"><a href="#cb34-1111" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 労働供給の弾力性</span></span>
 <span id="cb34-1112"><a href="#cb34-1112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-1113"><a href="#cb34-1113" aria-hidden="true" tabindex="-1"></a>モデルが現実的な労働時間の変動を生み出すには, 異時点間の労働供給の代替弾力性が, ミクロ実証研究の示す値よりはるかに大きい必要があります.</span>
+<span id="cb34-1113"><a href="#cb34-1113" aria-hidden="true" tabindex="-1"></a>モデルが現実的な労働時間の変動を生み出すには, 異時点間の労働供給の代替弾力性 (Frisch 弾力性) が, ミクロ実証研究の示す値よりはるかに大きい必要があります (@sec-labor-dynamic).</span>
 <span id="cb34-1114"><a href="#cb34-1114" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-1115"><a href="#cb34-1115" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-1116"><a href="#cb34-1116" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 失業の不在</span></span>

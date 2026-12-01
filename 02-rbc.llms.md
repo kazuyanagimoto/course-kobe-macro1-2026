@@ -223,7 +223,7 @@ bind_rows(
 
 ### 2.2.3 景気循環統計
 
-RBCモデルの研究では, 景気循環の特徴を定量的に評価するために, 2次モーメントを計算します. 具体的には, 各経済変数の標準偏差, 自己相関係数, 相関係数を計算します. (1次モーメントである平均は, トレンド成分を除去した後はゼロになるため, 特に計算する必要はありません.) ここでは時系列データに対して, 対数をとりHPフィルターを適用した後に, 各経済変数の2次モーメントを計算します. 用いるのは 1948I-2026III のアメリカ四半期データです.
+RBCモデルの研究では, 景気循環の特徴を定量的に評価するために, 2次モーメントを計算します. 具体的には, 各経済変数の標準偏差, 自己相関係数, 相関係数を計算します. (1次モーメントである平均は, トレンド成分を除去した後はゼロになるため, 特に計算する必要はありません.) 観測できるのは1本の時系列だけなので, その標本モーメントを分布のモーメントとみなすには, 循環成分が定常かつエルゴード的である必要があります ([B.1.2](a2-foundation.llms.md#sec-ar1-ergodicity)節). ここでは時系列データに対して, 対数をとりHPフィルターを適用した後に, 各経済変数の2次モーメントを計算します. 用いるのは 1948I-2026III のアメリカ四半期データです.
 
 コード
 
@@ -365,7 +365,7 @@ RBCモデルの研究では, 以下のパラメータが慣例的に用いられ
 
 RBCモデルやその派生となるモデルも上記のパラメータ値が使われることが多いですが, これらのパラメータの導出方法を知っておくことは重要です.
 
-この章のシミュレーションでは, Azzimonti et al. ([2025](#ref-azzimonti2025)) の方法に従いつつ, できるだけデータから値を決めます. $\beta$ と $\delta$ は Azzimonti et al. ([2025](#ref-azzimonti2025)) と同じ値 ([表 2.2](#tbl-rbc-parameters) の Prescott ([1986](#ref-prescott1986)) の値と同じ) を用い, $\alpha$, $\rho_z$, $\sigma_z$ はアメリカのデータから, $\phi$ はモデルの steady state から, 以下の各項で計算します. 値は R のリスト `calib` にまとめていき, 以下のコードではここから値を取り出します.
+この章のシミュレーションでは, Mitman ([2026](#ref-mitman2026)) の方法に従いつつ, できるだけデータから値を決めます. $\beta$ と $\delta$ は Mitman ([2026](#ref-mitman2026)) と同じ値 ([表 2.2](#tbl-rbc-parameters) の Prescott ([1986](#ref-prescott1986)) の値と同じ) を用い, $\alpha$, $\rho_z$, $\sigma_z$ はアメリカのデータから, $\phi$ はモデルの steady state から, 以下の各項で計算します. 値は R のリスト `calib` にまとめていき, 以下のコードではここから値を取り出します.
 
 ``` r
 calib <- list(beta = 0.99, delta = 0.025)
@@ -435,7 +435,7 @@ ggplot(labor_share, aes(year, labor_share)) +
 
 #### 資本の減耗率 $\delta$
 
-資本減耗率は Kydland and Prescott ([1982](#ref-kydland1982)) が設定した年率 $0.1$ (四半期換算で $0.025$) が用いられることが多く, Azzimonti et al. ([2025](#ref-azzimonti2025)) も恒久棚卸法で推定される典型的な値として四半期 $0.025$ を挙げています. ここでもこの値を用います.
+資本減耗率は Kydland and Prescott ([1982](#ref-kydland1982)) が設定した年率 $0.1$ (四半期換算で $0.025$) が用いられることが多く, Mitman ([2026](#ref-mitman2026)) も恒久棚卸法で推定される典型的な値として四半期 $0.025$ を挙げています. ここでもこの値を用います.
 
 > **NOTE:**
 >
@@ -527,7 +527,7 @@ calib$phi
 
     [1] 0.629249
 
-steady state では $k/y \approx$ 10.90 (四半期), $c/y \approx$ 0.727 となり, $\phi \approx$ 0.6292 が得られます. この値は Prescott ([1986](#ref-prescott1986)) や Cooley and Prescott ([1995](#ref-cooley1995)) の値 ([表 2.2](#tbl-rbc-parameters)) に近い値です. Azzimonti et al. ([2025](#ref-azzimonti2025)) も労働時間 $1/3$ を目標に同じ方法で $\phi$ を決めていて, $\alpha = 0.36$ のもとで $\phi = 0.6325$ を得ています. ここでは $\alpha$ をデータから決めたので, $\phi$ も少し違う値になります.
+steady state では $k/y \approx$ 10.90 (四半期), $c/y \approx$ 0.727 となり, $\phi \approx$ 0.6292 が得られます. この値は Prescott ([1986](#ref-prescott1986)) や Cooley and Prescott ([1995](#ref-cooley1995)) の値 ([表 2.2](#tbl-rbc-parameters)) に近い値です. Mitman ([2026](#ref-mitman2026)) も労働時間 $1/3$ を目標に $\phi$ を決めていて ($y/c$ にはデータの平均を使うとしています), $\alpha = 0.36$ のもとで $\phi = 0.6325$ を得ています. ここでは $\alpha$ をデータから決めたので, $\phi$ も少し違う値になります.
 
 なお, この $c/y$ は Cooley and Prescott ([1995](#ref-cooley1995)) の値に近いですが, [図 2.12](#fig-ratio-cons-gdp) のデータと比べるとやや大きい値です.[^5]
 
@@ -549,7 +549,7 @@ ggplot(data, aes(date, consumption / gdp)) +
 
 生産関数の関数形から次の関係式が導けます.
 
-$$\log z_t = \log y_t - \alpha \log k_t - (1-\alpha) \log n_t.$$ このように産出と投入から逆算した TFP をソロー残差 (Solow residual) と呼びます. 産出 $y_t$ (実質GDP) と労働 $n_t$ (労働時間) には四半期のデータがありますが, 資本 $k_t$ の四半期のデータはありません. そこで, Azzimonti et al. ([2025](#ref-azzimonti2025)) で説明されている恒久棚卸法 (perpetual inventory method) で資本の系列を作ります. 最初の期の資本 $k_0$ を決め, 投資のデータと減耗率 $\delta$ を使って, 資本蓄積式 $k_{t+1} = (1-\delta) k_t + i_t$ で先へ計算していく方法です.
+$$\log z_t = \log y_t - \alpha \log k_t - (1-\alpha) \log n_t.$$ このように産出と投入から逆算した TFP をソロー残差 (Solow residual) と呼びます. 産出 $y_t$ (実質GDP) と労働 $n_t$ (労働時間) には四半期のデータがありますが, 資本 $k_t$ の四半期のデータはありません. そこで, Mitman ([2026](#ref-mitman2026)) で説明されている恒久棚卸法 (perpetual inventory method) で資本の系列を作ります. 最初の期の資本 $k_0$ を決め, 投資のデータと減耗率 $\delta$ を使って, 資本蓄積式 $k_{t+1} = (1-\delta) k_t + i_t$ で先へ計算していく方法です.
 
 初期値 $k_0$ は, データの始まる時点で経済が balanced growth path 上にあったと仮定して決めます. 投資と資本が同じ率 $g$ で成長していれば $k_1 = (1+g) k_0$ なので, 資本蓄積式は $(1+g) k_0 = (1-\delta) k_0 + i_0$ となり,
 
@@ -625,7 +625,7 @@ tibble(date = tfp$date[in_sample], log_z = est$log_z) |>
 
 *注:* 実質GDP (GDPC1), 非農業部門の労働時間 (HOANBS), 実質民間総投資 (GPDIC1) から恒久棚卸法で作った資本から計算した $\log z_t$ の, 線形トレンドからの乖離. 四半期データ.
 
-推定値は $\rho_z \approx$ 0.967, $\sigma_z \approx$ 0.0063 で, Azzimonti et al. ([2025](#ref-azzimonti2025)) が戦後のデータでの典型的な推定値として挙げる $\rho_z = 0.95$, $\sigma_z = 0.007$ に近い値です. 資本の初期値 $k_0$ を半分や2倍にしても, $\rho_z$ はそれぞれ 0.959, 0.972 で, 初期値の決め方にはほとんど左右されません. 一方, [図 2.13](#fig-solow-residual) のように線形トレンドからの乖離には数十年単位の長い波 (1970年代以降の生産性の伸びの鈍化など) も含まれていて, 推定値はトレンドの除き方で変わります. 線形トレンドの代わりに HP フィルター ($\lambda = 1600$) でトレンドを除くと, $\rho_z$ は 0.76 程度まで小さくなります. HP フィルターは, 持続的な変動の一部もトレンドとして取り除いてしまうからです.
+推定値は $\rho_z \approx$ 0.967, $\sigma_z \approx$ 0.0063 で, Mitman ([2026](#ref-mitman2026)) が戦後のデータでの典型的な推定値として挙げる $\rho_z = 0.95$, $\sigma_z = 0.007$ に近い値です. 資本の初期値 $k_0$ を半分や2倍にしても, $\rho_z$ はそれぞれ 0.959, 0.972 で, 初期値の決め方にはほとんど左右されません. 一方, [図 2.13](#fig-solow-residual) のように線形トレンドからの乖離には数十年単位の長い波 (1970年代以降の生産性の伸びの鈍化など) も含まれていて, 推定値はトレンドの除き方で変わります. 線形トレンドの代わりに HP フィルター ($\lambda = 1600$) でトレンドを除くと, $\rho_z$ は 0.76 程度まで小さくなります. HP フィルターは, 持続的な変動の一部もトレンドとして取り除いてしまうからです.
 
 #### この章で用いる値
 
@@ -1092,7 +1092,7 @@ $$\log y_t = \alpha \log k_t + (1-\alpha) \log n_t + \log z_t$$ と表すと, $\
 
 #### 労働供給の弾力性
 
-モデルが現実的な労働時間の変動を生み出すには, 異時点間の労働供給の代替弾力性が, ミクロ実証研究の示す値よりはるかに大きい必要があります.
+モデルが現実的な労働時間の変動を生み出すには, 異時点間の労働供給の代替弾力性 (Frisch 弾力性) が, ミクロ実証研究の示す値よりはるかに大きい必要があります ([B.2.2](a2-foundation.llms.md#sec-labor-dynamic)節).
 
 #### 失業の不在
 
@@ -1105,8 +1105,6 @@ RBCモデルの労働の変動はすべて最適な労働時間の調整 (intens
 しかし, こうした批判の多くは後続のモデルが拡張によって取り込んでおり, RBCモデルが現代マクロ経済学の出発点であることに変わりはありません.
 
 Andolfatto, David. 1996. “Business Cycles and Labor-Market Search”. *American Economic Review* 86 (1): 112–32. <https://www.jstor.org/stable/2118258>.
-
-Azzimonti, Marina, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. 2025. *Macroeconomics*.
 
 Baxter, Marianne, and Robert G. King. 1999. “Measuring Business Cycles: Approximate Band-Pass Filters for Economic Time Series”. *Review of Economics and Statistics* 81 (4): 575–93. <https://doi.org/10.1162/003465399558454>.
 
@@ -1124,6 +1122,8 @@ Lucas, Robert E. 1977. “Understanding Business Cycles”. *Carnegie-Rochester 
 
 Merz, Monika. 1995. “Search in the Labor Market and the Real Business Cycle”. *Journal of Monetary Economics* 36 (2): 269–300. <https://doi.org/10.1016/0304-3932(95)01216-8>.
 
+Mitman, Kurt. 2026. “Real Business Cycles”. In *Macroeconomics*, 1番目 ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <https://doi.org/10.1093/oso/9780197836019.003.0014>.
+
 Prescott, Edward C. 1986. “Theory Ahead of Business Cycle Measurement”. *Quarterly Review* 10 (4): 1–16. <https://doi.org/10.21034/qr.1042>.
 
 Ravn, Morten O., and Harald Uhlig. 2002. “On Adjusting the Hodrick-Prescott Filter for the Frequency of Observations”. *Review of Economics and Statistics* 84 (2): 371–76. <https://doi.org/10.1162/003465302317411604>.
@@ -1132,7 +1132,7 @@ Ravn, Morten O., and Harald Uhlig. 2002. “On Adjusting the Hodrick-Prescott Fi
 
 [^2]: Cooley and Prescott ([1995, 17–18](#ref-cooley1995)) は, モデルの資本に合わせて, 民間の固定資本 (住宅を含む) に耐久消費財, 政府資本, 在庫, 土地を加えた広い資本ストックと, それに対応する広い投資 (総固定投資, 耐久消費財の購入, 政府投資, 在庫投資, 純輸出) を用いている. 0.076 はこの2つの年率の比だが, 計算の詳細は示されていない ([Cooley and Prescott 1995, 21](#ref-cooley1995)).
 
-[^3]: King et al. ([1988](#ref-king1988), eq. 2.8) は $\frac{1}{1-\sigma} c^{1-\sigma} v(l)$ と書いていますが, $v$ を取り替えれば [命題 2.1](#prp-kpr) と同じ形です. ここでは Azzimonti et al. ([2025](#ref-azzimonti2025)) と同じ書き方をしています.
+[^3]: King et al. ([1988](#ref-king1988), eq. 2.8) は $\frac{1}{1-\sigma} c^{1-\sigma} v(l)$ と書いていますが, $v$ を取り替えれば [命題 2.1](#prp-kpr) と同じ形です. ここでは Mitman ([2026](#ref-mitman2026)) と同じ書き方をしています.
 
 [^4]: Prescott の主張する消費と余暇の代替弾力性がおおよそ1であるという点も満たしている.
 

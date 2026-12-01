@@ -12,7 +12,7 @@
 
 公開
 
-最終更新: 2026年11月19日
+最終更新: 2026年12月01日
 
 # はじめに
 
@@ -23,9 +23,11 @@
 | 章 | 主な参考文献 | 課題の提出期限 |
 |:---|:---|:---|
 | [Linearization](01-linearization.llms.md) |  |  |
-| [RBC Model](02-rbc.llms.md) | Azzimonti et al. ([2025](#ref-azzimonti2025)), Chapter 14 | 2026-12-22 |
+| [RBC Model](02-rbc.llms.md) | Mitman ([2026](#ref-mitman2026)) | 2026-12-22 |
 | [New Keynesian](03-nk.llms.md) | Ascari and Rossi ([2012](#ref-ascari2012)); Galí ([2015](#ref-gali2015)), Chapter 3 | 2027-01-12 |
-| [DMP Framework](04-dmp.llms.md) | Azzimonti et al. ([2025](#ref-azzimonti2025)), Chapter 20 | 2027-01-26 |
+| [DMP Framework](04-dmp.llms.md) | Mukoyama and Şahin ([2026](#ref-mukoyama2026)) | 2027-01-26 |
+
+付録 Foundations の [AR(1) 過程](a2-foundation.llms.md#sec-ar1-process) と [労働供給](a2-foundation.llms.md#sec-labor-supply) は, 各章の該当箇所で扱い, 期末試験の範囲に含みます.
 
 ## 成績について
 
@@ -68,6 +70,8 @@
 
 Ascari, Guido, and Lorenza Rossi. 2012. “Trend Inflation and Firms Price-Setting: Rotemberg Versus Calvo”. *The Economic Journal* 122 (563): 1115–41. <https://doi.org/10.1111/j.1468-0297.2012.02517.x>.
 
-Azzimonti, Marina, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. 2025. *Macroeconomics*.
-
 Galí, Jordi. 2015. *Monetary Policy, Inflation, and the Business Cycle: An Introduction to the New Keynesian Framework and Its Applications*. 2番目 ed. Princeton University Press.
+
+Mitman, Kurt. 2026. “Real Business Cycles”. In *Macroeconomics*, 1番目 ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <https://doi.org/10.1093/oso/9780197836019.003.0014>.
+
+Mukoyama, Toshihiko, and Ayşegül Şahin. 2026. “Frictional Labor Markets”. In *Macroeconomics*, 1番目 ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <https://doi.org/10.1093/oso/9780197836019.003.0020>.
