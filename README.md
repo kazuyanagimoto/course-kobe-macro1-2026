@@ -7,10 +7,6 @@
 - **講義サイト**: <https://kazuyanagimoto.com/course-kobe-macro1-2026/>
 - **講義ノート (PDF)**: <https://kazuyanagimoto.com/course-kobe-macro1-2026/Macroeconomics-I.pdf>
 
-## 課題
-
-課題の配布と提出は Google Classroom で行います. このレポジトリには含まれません.
-
 ## ライセンス
 
 講義資料の著作権は柳本和春に帰属し, 次のライセンスで公開します.
