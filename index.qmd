@@ -7,10 +7,12 @@
 | 章 | 主な参考文献 | 課題の提出期限 |
 |:---|:---|:---|
 | [Linearization](01-linearization.qmd) | | |
-| [RBC Model](02-rbc.qmd) | @azzimonti2025, Chapter 14 | 2026-12-22 |
+| [RBC Model](02-rbc.qmd) | @mitman2026 | 2026-12-22 |
 | [New Keynesian](03-nk.qmd) | @ascari2012; @gali2015, Chapter 3 | 2027-01-12 |
-| [DMP Framework](04-dmp.qmd) | @azzimonti2025, Chapter 20 | 2027-01-26 |
+| [DMP Framework](04-dmp.qmd) | @mukoyama2026 | 2027-01-26 |
 : {tbl-colwidths="[30, 45, 25]"}
+
+付録 Foundations の [AR(1) 過程](a2-foundation.qmd#sec-ar1-process) と [労働供給](a2-foundation.qmd#sec-labor-supply) は, 各章の該当箇所で扱い, 期末試験の範囲に含みます.
 
 ## 成績について
 

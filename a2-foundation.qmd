@@ -37,6 +37,7 @@ AR(1) 過程 $\{x_{t}\}_{t=0}^{\infty}$ は以下のように表される.
 $$
 x_{t+1} = \bar{x} + \rho x_t + \varepsilon_{t}, \quad \varepsilon_t \overset{\text{iid}}{\sim} (0, \sigma^2).
 $$
+ここで $\bar{x}$ は定数項, $\rho$ は今期の値が来期にどれだけ持ち越されるか (持続性) を表すパラメータである. また, 初期値 $x_0$ は $\{\varepsilon_t\}_{t=0}^{\infty}$ と独立とする.
 
 :::
 
@@ -65,11 +66,26 @@ ggplot(tibble(t = seq_len(n_periods), x = xs), aes(t, x)) +
   labs(x = expression(t), y = expression(x[t]))
 ```
 
+### 定常性 {#sec-ar1-stationarity}
 
-::: {#prp-mean-var-ar1}
+平均 $\mathbb{E}[x_t]$ や分散 $\text{Var}(x_t)$ は, 1本のパスについての量ではなく, 第 $t$ 期の値 $x_t$ の分布についての量です. 同じ過程から何本もパスを引いたとき (後の @fig-ar1-stationarity), 第 $t$ 期の値がどこを中心にどれだけ散らばるかを表します. これらは一般には $t$ によって変わりますが, 変わらない過程を定常 (stationary) と呼びます.
 
-## AR(1) 過程の平均と分散
+::: {#def-stationarity name="弱定常性"}
 
+確率過程 $\{x_t\}$ が次の2つを満たすとき, $\{x_t\}$ は弱定常 (weakly stationary) であるという.
+
+1. 平均 $\mathbb{E}[x_t] = \mu$ が $t$ によらない.
+1. 任意の $k$ について, 自己共分散 $\text{Cov}(x_t, x_{t+k}) = \gamma_k$ が $t$ によらず, $k$ だけで決まる.
+
+:::
+
+また, 特に $k = 0$ のとき, 分散 $\text{Var}(x_t) = \gamma_0$ が $t$ によらないことも含まれます.
+
+分布そのものが時点によらないことを求める強定常 (strictly stationary) という概念もありますが, この付録で扱うのは弱定常だけなので, 以下では弱定常を単に定常と呼びます. 次の2つの命題で AR(1) 過程の平均, 分散, 自己共分散を $t$ によらない1つの式で表せるのは, $\{x_t\}$ が定常であると仮定しているからです.
+
+::: {#prp-mean-var-ar1 name="AR(1) 過程の平均と分散"}
+
+$\{x_t\}$ が定常であるとき, $\left|\rho\right| < 1$ であり,
 $$
 \mathbb{E}[x_t] = \frac{\bar{x}}{1-\rho}, \quad \text{Var}(x_t) = \frac{\sigma^2}{1-\rho^2}.
 $$
@@ -78,21 +94,24 @@ $$
 
 ::: {.proof}
 
+$x_t$ は $x_0, \varepsilon_0, \ldots, \varepsilon_{t-1}$ で決まるので, $\varepsilon_t$ と独立である. よって
 $$
 \begin{aligned}
 \mathbb{E}[x_{t+1}] &= \mathbb{E}[\bar{x} + \rho x_t + \varepsilon_{t}]= \bar{x} + \rho \mathbb{E}[x_t] + 0\\
 \text{Var}(x_{t+1}) &= \text{Var}(\bar{x} + \rho x_t + \varepsilon_{t}) = 0 + \rho^2 \text{Var}(x_t) + \sigma^2.
 \end{aligned}
 $$
-
-$\mathbb{E}[x_{t+1}] = \mathbb{E}[x_t]$ かつ, $\text{Var}(x_{t+1}) = \text{Var}(x_t)$ より, 証明された.
+定常性より $\mathbb{E}[x_{t+1}] = \mathbb{E}[x_t] = \mu$, $\text{Var}(x_{t+1}) = \text{Var}(x_t) = \gamma_0$ なので,
+$$
+\mu = \bar{x} + \rho \mu, \quad \left(1 - \rho^2\right) \gamma_0 = \sigma^2.
+$$
+$\sigma^2 > 0$ で $\gamma_0 \geq 0$ は有限なので, 2つ目の式が成り立つには $1 - \rho^2 > 0$, すなわち $\left|\rho\right| < 1$ でなければならない. このとき $\rho \neq 1$ なので, 2つの式を解いて命題の式を得る.
 
 :::
 
-::: {#prp-ac-ar1}
+::: {#prp-ac-ar1 name="AR(1) 過程の自己共分散 (Autocovariance)"}
 
-## AR(1) 過程の自己共分散 (Autocovariance)
-
+$\{x_t\}$ が定常であるとき, $k \geq 1$ について
 $$
 \text{Cov}(x_{t}, x_{t+k}) = \frac{\rho^{k}}{1-\rho^2}\sigma^2.
 $$
@@ -127,7 +146,267 @@ $$
 
 :::
 
-## Labor Supply
+@prp-mean-var-ar1 から, 定常であれば $\left|\rho\right| < 1$ でなければならないことが分かります. では逆に, $\left|\rho\right| < 1$ であれば $\{x_t\}$ は定常になるのでしょうか. @fig-ar1-process のシミュレーションは $x_0 = 0$ という決まった値から始めているので, 第0期の分散は $0$ であり, 少なくとも最初のうちは定常ではありません. 初期値まで逐次代入すると
+$$
+x_t = \rho^t x_0 + \bar{x} \sum_{j=0}^{t-1} \rho^j + \sum_{j=0}^{t-1} \rho^j \varepsilon_{t-1-j}
+$${#eq-ar1-backward}
+となり, $x_t$ は初期値と, それまでのショックの加重和で表されます. $j$ 期前のショックの重みは $\rho^j$ です. $x_0, \varepsilon_0, \ldots, \varepsilon_{t-1}$ は互いに独立なので, 次を得ます.
+$$
+\begin{aligned}
+\mathbb{E}[x_t] &= \rho^t \mathbb{E}[x_0] + \bar{x} \sum_{j=0}^{t-1} \rho^j,\\
+\text{Var}(x_t) &= \rho^{2t} \text{Var}(x_0) + \sigma^2 \sum_{j=0}^{t-1} \rho^{2j}
+\end{aligned}
+$${#eq-ar1-moments-t}
+
+
+::: {#prp-ar1-stationary name="AR(1) 過程が定常になるための必要十分条件"}
+
+$x_0$ の平均と分散は有限とする. $\{x_t\}$ が定常であるための必要十分条件は, $\left|\rho\right| < 1$ であり, かつ
+$$
+\mathbb{E}[x_0] = \frac{\bar{x}}{1-\rho}, \quad \text{Var}(x_0) = \frac{\sigma^2}{1-\rho^2}
+$$
+であることである. また $\left|\rho\right| < 1$ であれば, $x_0$ の平均と分散によらず, $t \to \infty$ で $\mathbb{E}[x_t] \to \frac{\bar{x}}{1-\rho}$, $\text{Var}(x_t) \to \frac{\sigma^2}{1-\rho^2}$ となる.
+
+:::
+
+::: {.proof}
+
+必要性は @prp-mean-var-ar1 から従う. 定常であれば $\left|\rho\right| < 1$ であり, すべての $t$ で $\mathbb{E}[x_t] = \frac{\bar{x}}{1-\rho}$, $\text{Var}(x_t) = \frac{\sigma^2}{1-\rho^2}$ が成り立つので, $t = 0$ とすれば条件を得る.
+
+以下では $\left|\rho\right| < 1$ とする. 等比数列の和の公式より
+$$
+\sum_{j=0}^{t-1} \rho^j = \frac{1 - \rho^t}{1 - \rho}, \quad \sum_{j=0}^{t-1} \rho^{2j} = \frac{1 - \rho^{2t}}{1 - \rho^2}
+$$
+である. $\rho^t \to 0$, $\rho^{2t} \to 0$ なので, これを @eq-ar1-moments-t に代入すれば極限が得られる.
+
+十分性を示す. $\mu := \frac{\bar{x}}{1-\rho}$, $\gamma_0 := \frac{\sigma^2}{1-\rho^2}$ とおき, $\mathbb{E}[x_0] = \mu$, $\text{Var}(x_0) = \gamma_0$ とする. $\bar{x} = \left(1 - \rho\right) \mu$, $\sigma^2 = \left(1 - \rho^2\right) \gamma_0$ と上の等比数列の和を @eq-ar1-moments-t に代入すると, すべての $t$ で
+$$
+\mathbb{E}[x_t] = \rho^t \mu + \left(1 - \rho^t\right) \mu = \mu, \quad \text{Var}(x_t) = \rho^{2t} \gamma_0 + \left(1 - \rho^{2t}\right) \gamma_0 = \gamma_0
+$$
+となる. また, @eq-ar1-backward と同じように $x_{t+k}$ を $x_t$ まで逐次代入すると, $x_{t+k}$ は $\rho^k x_t$ と, 定数と, $x_t$ と独立な $\varepsilon_t, \ldots, \varepsilon_{t+k-1}$ の加重和で表される. よって $\text{Cov}(x_t, x_{t+k}) = \rho^k \text{Var}(x_t) = \rho^k \gamma_0$ は $k$ だけで決まる.
+
+:::
+
+$\left|\rho\right| < 1$ だけでは定常性には足りず, 初期値の平均と分散についての条件も必要です. 時系列分析の教科書では, 過程が無限の過去から続いていると考えて, $\left|\rho\right| < 1$ のとき定常な AR(1) 過程
+$$
+x_t = \frac{\bar{x}}{1-\rho} + \sum_{j=0}^{\infty} \rho^j \varepsilon_{t-1-j}
+$$
+が存在すると説明することが多いです [@hamilton1994, p. 53]. これは @eq-ar1-backward で初期値を無限の過去に遠ざけたものに当たり, 初期値の条件は現れません. 第0期から始まる過程では, この過程と同じ平均と分散を初期値に課すことで定常になります.
+
+ただし $\left|\rho\right| < 1$ であれば, 初期値の影響 $\rho^t x_0$ もショックの影響も時間とともに減衰し, $x_t$ の平均と分散は初期値によらない値に近づきます. 一方, $\left|\rho\right| \geq 1$ では $\rho^{2j} \geq 1$ なので, @eq-ar1-moments-t より $\text{Var}(x_t) \geq \text{Var}(x_0) + t \sigma^2$ は $t$ とともに発散します. 特に $\rho = 1$ の過程 $x_{t+1} = \bar{x} + x_t + \varepsilon_t$ はランダムウォーク (random walk) と呼ばれ, 過去のショックの影響が減衰せずに残り続けるため, 分散は $t$ に比例して大きくなります. @fig-ar1-stationarity はこの違いを示しています.
+
+```{r}
+#| label: fig-ar1-stationarity
+#| fig-cap: "定常な AR(1) 過程とランダムウォーク"
+#| fig-notes: "$x_0 = 0$, $\\bar{x} = 0$, $\\sigma = 0.01$ として20本のパスをシミュレーションしたもの. 破線は @eq-ar1-moments-t から計算した理論上の $\\pm 2$ 標準偏差."
+#| code-fold: true
+#| fig-width: 5.5
+#| fig-height: 3.1
+rho_grid <- c(0.9, 1)
+n_paths <- 20
+n_periods <- 100
+sigma <- 0.01
+
+simulate_ar1 <- function(rho, n_periods, sigma, x0 = 0) {
+  x <- numeric(n_periods + 1)
+  x[1] <- x0
+  for (t in seq_len(n_periods)) {
+    x[t + 1] <- rho * x[t] + rnorm(1, mean = 0, sd = sigma)
+  }
+  x
+}
+
+# Facet strips as plotmath, e.g. "rho == 0.9"
+panel_label <- \(rho) paste("rho ==", rho)
+
+paths <- bind_rows(lapply(rho_grid, \(rho) {
+  bind_rows(lapply(seq_len(n_paths), \(path) {
+    tibble(
+      panel = panel_label(rho),
+      path = path,
+      t = 0:n_periods,
+      x = simulate_ar1(rho, n_periods, sigma)
+    )
+  }))
+}))
+
+# Theoretical standard deviation from x_0 = 0
+bands <- bind_rows(lapply(rho_grid, \(rho) {
+  t <- 0:n_periods
+  tibble(
+    panel = panel_label(rho),
+    t = t,
+    sd = sigma * sqrt(c(0, cumsum(rho^(2 * (seq_len(n_periods) - 1)))))
+  )
+}))
+
+ggplot(paths, aes(t, x)) +
+  geom_line(
+    aes(group = path),
+    color = mypalette[1],
+    alpha = 0.3,
+    linewidth = 0.3
+  ) +
+  geom_line(
+    aes(y = 2 * sd),
+    data = bands,
+    color = mypalette[2],
+    linetype = "dashed",
+    linewidth = 0.5
+  ) +
+  geom_line(
+    aes(y = -2 * sd),
+    data = bands,
+    color = mypalette[2],
+    linetype = "dashed",
+    linewidth = 0.5
+  ) +
+  facet_wrap(~panel, labeller = label_parsed) +
+  labs(x = expression(t), y = expression(x[t]))
+```
+
+シミュレーションで定常な過程の性質を調べるときは, この初期値の影響に注意が必要です. 決まった初期値から始めたパスの最初の部分は定常な分布に従わないので, 最初の期間を捨ててから統計量を計算するか, $x_0$ を定常な分布から引きます. $x_0 = 0$ から始めると $\text{Var}(x_t)$ は定常な分散の $1 - \rho^{2t}$ 倍なので, $\rho$ が $1$ に近いほど初期値の影響が消えるのに時間がかかります. 例えば $\rho = 0.95$ では, 分散が定常な分散の99%に達するまでに約 `{r} ceiling(log(0.01) / (2 * log(0.95)))` 期かかります. @sec-rbc-dsge でシミュレーションの最初のバーンイン期間を捨てているのはこのためです.
+
+::: {.remark name="AR(p) 過程の定常性"}
+
+$p$ 期前までの値に依存する AR($p$) 過程
+$$
+x_{t+1} = \bar{x} + \phi_1 x_t + \phi_2 x_{t-1} + \cdots + \phi_p x_{t-p+1} + \varepsilon_t
+$$
+も, $\mathbf{x}_t := \left(x_t, x_{t-1}, \ldots, x_{t-p+1}\right)'$ とおくと, 1次の連立差分方程式 $\mathbf{x}_{t+1} = \mathbf{c} + F \mathbf{x}_t + \mathbf{e}_t$ に書き直せる. ここで $\mathbf{c}$ と $\mathbf{e}_t$ は第1要素がそれぞれ $\bar{x}$ と $\varepsilon_t$ で, 残りの要素が $0$ のベクトルであり,
+$$
+F :=
+\begin{pmatrix}
+\phi_1 & \phi_2 & \cdots & \phi_{p-1} & \phi_p \\
+1 & 0 & \cdots & 0 & 0 \\
+0 & 1 & \cdots & 0 & 0 \\
+\vdots & \vdots & \ddots & \vdots & \vdots \\
+0 & 0 & \cdots & 1 & 0
+\end{pmatrix}
+$$
+である. @eq-ar1-backward と同じく $j$ 期前のショックの影響は $F^j$ で表されるので, AR(1) の $\left|\rho\right| < 1$ に当たる条件は, $F$ のすべての固有値の絶対値が $1$ より小さいことである. AR(2) では, この条件は $-1 < \phi_2 < 1$, $\phi_1 + \phi_2 < 1$, $\phi_2 - \phi_1 < 1$ の3つの不等式と同値になる.
+
+:::
+
+### エルゴード性 {#sec-ar1-ergodicity}
+
+定常性の定義に出てくる平均や自己共分散は, 同じ過程から何本もパスを引いたときの, 同じ時点の値の分布についての量でした. しかし経済の歴史は1回しか起きないので, データとして観測できるのは1本のパスだけです. シミュレーションでも, 1本の長いパスから統計量を計算することがよくあります. このとき必要になるのが, 1本のパスの時間平均が分布の平均に一致するという性質で, これをエルゴード性 (ergodicity) と呼びます.
+
+::: {#def-ergodicity name="平均についてのエルゴード性"}
+
+平均 $\mu$ の定常な過程 $\{x_t\}$ について, 標本平均
+$$
+m_T := \frac{1}{T} \sum_{t=1}^{T} x_t
+$$
+が $T \to \infty$ で $\mu$ に確率収束するとき, $\{x_t\}$ は平均についてエルゴード的 (ergodic for the mean) であるという.
+
+:::
+
+定常であってもエルゴード的とは限りません. 例えば [@hamilton1994, p. 47], 平均 $0$, 分散 $\sigma_a^2$ の確率変数 $a$ を一度だけ引き, その後は $x_t = a + \varepsilon_t$ とする過程を考えます ($a$ と $\{\varepsilon_t\}$ は独立). $\mathbb{E}[x_t] = 0$ であり, 自己共分散は $k = 0$ のとき $\sigma_a^2 + \sigma^2$, $k \neq 0$ のとき $\sigma_a^2$ で, どれも $t$ によらないので, この過程は定常です. しかし標本平均は $m_T = a + \frac{1}{T} \sum_{t=1}^{T} \varepsilon_t$ なので, 分布の平均 $0$ ではなく, そのパスで引かれた $a$ に収束します. 1本のパスをどれだけ長く観測しても, $a$ が他のパスでどのような値をとるかは分からないからです. この過程では, どれだけ離れた時点どうしでも共分散が $\sigma_a^2$ のまま残ります. 逆に, 離れた時点どうしの相関が十分に速く消えていけば, 長いパスは互いにほぼ独立な情報を多く含むので, エルゴード性が成り立ちます. AR(1) 過程はその例です.
+
+::: {#prp-ar1-ergodic name="AR(1) 過程のエルゴード性"}
+
+$\{x_t\}$ が定常な AR(1) 過程であれば, $\{x_t\}$ は平均についてエルゴード的である.
+
+:::
+
+::: {.proof}
+
+$\mu := \frac{\bar{x}}{1-\rho}$, $\gamma_0 := \frac{\sigma^2}{1-\rho^2}$ とする. 定常性より $\mathbb{E}[m_T] = \mu$ である. @prp-ac-ar1 より $\text{Cov}(x_s, x_t) = \rho^{\left|t-s\right|} \gamma_0$ なので,
+$$
+\text{Var}(m_T) = \frac{\gamma_0}{T^2} \sum_{s=1}^{T} \sum_{t=1}^{T} \rho^{\left|t-s\right|} \leq \frac{\gamma_0}{T^2} \sum_{s=1}^{T} \sum_{k=-\infty}^{\infty} \left|\rho\right|^{\left|k\right|} = \frac{\gamma_0}{T} \cdot \frac{1 + \left|\rho\right|}{1 - \left|\rho\right|}
+$$
+である. @prp-ar1-stationary より $\left|\rho\right| < 1$ なので, 右辺は $T \to \infty$ で $0$ に収束する. よってチェビシェフの不等式より, 任意の $\delta > 0$ について
+$$
+\Pr\left(\left|m_T - \mu\right| > \delta\right) \leq \frac{\text{Var}(m_T)}{\delta^2} \to 0.
+$$
+
+:::
+
+```{r}
+#| label: fig-ar1-ergodicity
+#| fig-cap: "定常な過程の標本平均"
+#| fig-notes: "左は初期値を定常な分布から引いた AR(1) 過程 ($\\bar{x} = 0$, $\\rho = 0.9$, $\\sigma = 0.01$), 右は $x_t = a + \\varepsilon_t$ ($\\sigma_a = 0.02$, $\\sigma = 0.01$). それぞれ10本のパスについて, 標本平均 $m_T$ を $T$ の関数として描いたもの. 破線は分布の平均 $\\mathbb{E}[x_t] = 0$."
+#| code-fold: true
+#| fig-width: 5.5
+#| fig-height: 3.1
+rho <- 0.9
+sigma <- 0.01
+sigma_a <- 0.02
+n_paths <- 10
+n_periods <- 2000
+
+# Running sample mean m_T = (1 / T) sum_{t=1}^T x_t
+running_mean <- \(x) cumsum(x) / seq_along(x)
+
+# Stationary AR(1): the first value is drawn from the stationary
+# distribution
+simulate_ar1_stationary <- function() {
+  x <- numeric(n_periods)
+  x[1] <- rnorm(1, mean = 0, sd = sigma / sqrt(1 - rho^2))
+  for (t in 2:n_periods) {
+    x[t] <- rho * x[t - 1] + rnorm(1, mean = 0, sd = sigma)
+  }
+  x
+}
+
+# Stationary but not ergodic: a is drawn once per path
+simulate_level <- \() rnorm(1, sd = sigma_a) + rnorm(n_periods, sd = sigma)
+
+# Facet strips as plotmath
+panels <- c(
+  ar1 = paste0("AR(1)*','~rho == ", rho),
+  level = "x[t] == a + epsilon[t]"
+)
+
+means <- bind_rows(lapply(seq_len(n_paths), \(path) {
+  bind_rows(
+    tibble(panel = panels[["ar1"]], x = simulate_ar1_stationary()),
+    tibble(panel = panels[["level"]], x = simulate_level())
+  ) |>
+    mutate(
+      path = path,
+      n_obs = seq_len(n()),
+      m = running_mean(x),
+      .by = panel
+    )
+})) |>
+  mutate(panel = factor(panel, levels = panels))
+
+ggplot(means, aes(n_obs, m)) +
+  geom_hline(
+    yintercept = 0,
+    color = mypalette[2],
+    linetype = "dashed",
+    linewidth = 0.4
+  ) +
+  geom_line(
+    aes(group = path),
+    color = mypalette[1],
+    alpha = 0.5,
+    linewidth = 0.3
+  ) +
+  facet_wrap(~panel, labeller = label_parsed) +
+  labs(x = expression(T), y = expression(m[T]))
+```
+
+@fig-ar1-ergodicity の左のパネルでは, どのパスの標本平均も $T$ とともに分布の平均 $0$ に近づきます. 右のパネルでは, 標本平均はパスごとに異なる $a$ に収束し, $0$ には近づきません.
+
+分散や自己共分散についても同じように考えます. 各 $k \geq 0$ について, 標本自己共分散
+$$
+\frac{1}{T-k} \sum_{t=k+1}^{T} \left(x_t - \mu\right) \left(x_{t-k} - \mu\right)
+$$
+が $\gamma_k$ に確率収束するとき, $\{x_t\}$ は2次モーメントについてエルゴード的 (ergodic for second moments) であるといいます [@hamilton1994, p. 47]. 証明は省きますが, 定常な AR(1) 過程は, $\varepsilon_t$ が正規分布に従う場合のように, ある $r > 2$ について $\mathbb{E}\left[\left|\varepsilon_t\right|^r\right] < \infty$ であれば, 2次モーメントについてもエルゴード的です [@hamilton1994, pp. 192--193].
+
+収束の速さも計算できます. 証明の二重和を等比数列の和で計算すると
+$$
+T \cdot \text{Var}(m_T) = \gamma_0 \left[\frac{1 + \rho}{1 - \rho} - \frac{2 \rho \left(1 - \rho^T\right)}{T \left(1 - \rho\right)^2}\right] \to \gamma_0 \frac{1 + \rho}{1 - \rho} \quad \left(T \to \infty\right)
+$$
+となります. 極限の $\gamma_0 \frac{1 + \rho}{1 - \rho}$ は自己共分散の総和 $\sum_{k=-\infty}^{\infty} \gamma_k$ に等しく, 一般の定常な過程でも, 自己共分散が絶対総和可能であれば $T \cdot \text{Var}(m_T)$ はこの総和に収束します [@hamilton1994, Proposition 7.5]. 独立な標本 ($\rho = 0$) なら $\gamma_0$ なので, $\rho$ が $1$ に近いほど, 同じ精度で平均を推定するのに長いパスが必要です. 例えば $\rho = 0.95$ では, 独立な標本の約 `{r} round((1 + 0.95) / (1 - 0.95))` 倍の長さが必要になります.
+
+データについても同じことがいえます. 観測できるのは1本のパスなので, 標本の2次モーメントを分布のモーメントの推定値として使うには, 定常性とエルゴード性が必要です. 実質GDPの対数のように成長トレンドをもつ系列は, 平均が時間とともに変わるので定常ではありません. @sec-facts で HP フィルター (@def-hp-filter) によってトレンドを除いてから2次モーメントを計算するのは, 残った循環成分を定常でエルゴード的な変動として扱うためです.
+
+## Labor Supply {#sec-labor-supply}
 
 ### Static Model
 
@@ -302,7 +581,7 @@ $$
 
 :::
  
-### Dynamic Model
+### Dynamic Model {#sec-labor-dynamic}
 
 次の動学的労働供給モデルを考えます:
 

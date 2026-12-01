@@ -152,12 +152,12 @@ $$
 ```{r}
 #| label: fig-bc-us
 #| fig-cap: "アメリカのベバリッジ曲線"
-#| fig-notes: "FRED の月次データ. JOLTS の求人率 (JTSJOR) と CPS の失業率 (UNRATE). 求人率は @azzimonti2025 [fig. 20.4] と同じく, 労働力人口1人あたりの求人数に直している."
+#| fig-notes: "FRED の月次データ. JOLTS の求人率 (JTSJOR) と CPS の失業率 (UNRATE). 求人率は @mukoyama2026 [fig. 20.4] と同じく, 労働力人口1人あたりの求人数に直している."
 #| fig-width: 5
 #| fig-height: 3.5
 #| code-fold: true
 # JOLTS divides job openings by payroll employment plus openings, V / (E + V).
-# As in Azzimonti et al. (2026, fig. 20.4), this is turned into openings per
+# As in Mukoyama and Şahin (2026, fig. 20.4), this is turned into openings per
 # member of the labor force: V / (E + U) = V / E * (1 - u).
 beveridge <- readr::read_csv(
   here::here("data", "beveridge_data.csv"),
@@ -338,7 +338,7 @@ $${#eq-ss-jc}
 
 @eq-ss-jc は定常状態の $\overline{\theta} = \frac{\overline{v}}{\overline{u}}$ を定める式とみなすことができます. したがって, 均衡における求人 $v$ と失業率 $u$ の関係は, @eq-beveridge-curve (BC) と @eq-ss-jc (JC) の交点によって決定されます.
 
-![DMPモデルの定常状態と移行過程](/static/cetz/dmp_steady_state.svg){#fig-steady-state fig-notes="BC は @tbl-dmp-params のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 $v = \overline{\theta} u$ で, 2つの $\overline{\theta}$ の値は説明のための仮の値. @azzimonti2025 [fig. 20.5, 20.6] にならった."}
+![DMPモデルの定常状態と移行過程](/static/cetz/dmp_steady_state.svg){#fig-steady-state fig-notes="BC は @tbl-dmp-params のマッチングのパラメータを用いてモデルから描いたもの. JC は直線 $v = \overline{\theta} u$ で, 2つの $\overline{\theta}$ の値は説明のための仮の値. @mukoyama2026 [fig. 20.5, 20.6] にならった."}
 
 @fig-steady-state の (a) は, $BC$ と $JC_1$ の交点によって失業率 $\overline{u}$ と求人 $\overline{v}$ が決定される様子を示しています ($SS_1$).
 
@@ -384,7 +384,7 @@ DMPモデルのパラメータ
 
 
 - モデルの一期間は１ヶ月とする (@hagedorn2008 では四半期の12分の1で, ほぼ1週間)
-- RBCモデルで標準的な1年の割引因子 $\beta = 0.947$ [@cooley1995] は, 1ヶ月あたり $0.947^{\frac{1}{12}} \approx$ `{r} sprintf("%.4f", 0.947^(1 / 12))` に相当する. ここでは @azzimonti2025 と同じく $\beta = 0.996$ とする
+- RBCモデルで標準的な1年の割引因子 $\beta = 0.947$ [@cooley1995] は, 1ヶ月あたり $0.947^{\frac{1}{12}} \approx$ `{r} sprintf("%.4f", 0.947^(1 / 12))` に相当する. ここでは @mukoyama2026 と同じく $\beta = 0.996$ とする
 - 定常状態において $\overline{z} = 1, \overline{\theta} = 1$ とする
 - $\kappa$ の値は定常状態 @eq-ss-jc を用いて次のように計算される
 
@@ -802,7 +802,7 @@ $$
 - 次の期に $z'$ が実現した時に, 1単位の消費をもらえる保険 (Arrow security) の価格
 - 各状態 $z'$ に対する確率的割引因子
 
-この状態価格を導入すると, 労働者や企業の価値関数が $Q(z', X)$ を用いた形で書けます. それぞれの導出は @azzimonti2025 の Chapter 20 とその付録を参照してください.
+この状態価格を導入すると, 労働者や企業の価値関数が $Q(z', X)$ を用いた形で書けます. それぞれの導出は @mukoyama2026 の本文と付録を参照してください.
 
 
 **労働者**
@@ -816,7 +816,7 @@ U(X) &= b + \int Q(z', X)\left(\lambda_w(\theta(X))W(X') + (1-\lambda_w(\theta(X
 \end{aligned}
 $${#eq-bellman-worker-dmp-rbc}
 
-導出の詳細は @azzimonti2025 の付録20.A.7 を参照してください.
+導出の詳細は @mukoyama2026 の付録20.A.7 を参照してください.
 
 **企業**
 
@@ -829,7 +829,7 @@ V(X) &= -\kappa + \int Q(z', X)\left((1-\lambda_f(\theta(X)))V(X') + \lambda_f(\
 \end{aligned}
 $${#eq-bellman-firm-dmp-rbc}
 
-導出の詳細は @azzimonti2025 の付録20.A.7 を参照してください. また, Free entry condition $V(X) = 0$ から,
+導出の詳細は @mukoyama2026 の付録20.A.7 を参照してください. また, Free entry condition $V(X) = 0$ から,
 
 $$
 \frac{\kappa}{\lambda_f(\theta(X))} = \int Q(z', X) J(X')\, dz'.
@@ -864,7 +864,7 @@ $$
 
 ### Calibration
 
-モデルの一期間は DMPモデルと同じく1ヶ月とし, @tbl-dmp-params のパラメータをそのまま用います. それに加えて, @azzimonti2025 にならい, 次のように設定します.
+モデルの一期間は DMPモデルと同じく1ヶ月とし, @tbl-dmp-params のパラメータをそのまま用います. それに加えて, @mukoyama2026 にならい, 次のように設定します.
 
 - 効用関数は対数効用 $\mathcal{U}(c) = \log c$ とする
 - 資本分配率は @cooley1995 の値 $\alpha = 0.4$ とする
@@ -882,11 +882,11 @@ $$
 $$
 \kappa = \frac{(1-\gamma) \chi \beta (\overline{y} - b)}{1 - \beta (1 - \sigma - \gamma \chi)}
 $$
-が得られます. これは @eq-kappa-dmp で $\overline{z}$ を $\overline{y}$ に置き換え, $\lambda_f(\overline{\theta}) = \lambda_w(\overline{\theta}) = \chi$ としたものです.^[@azzimonti2025 の付録20.A.8 の式では, $1 - \gamma$ が分母全体ではなく $\beta (1 - \sigma - \gamma \chi)$ だけを割る形になっています. その式に @tbl-dmp-params の値を代入すると $\kappa$ が負になるため, ここでは @eq-job-creation-dmp-rbc から導いた式を用います.]
+が得られます. これは @eq-kappa-dmp で $\overline{z}$ を $\overline{y}$ に置き換え, $\lambda_f(\overline{\theta}) = \lambda_w(\overline{\theta}) = \chi$ としたものです.^[@mukoyama2026 の付録20.A.8 の式では, $1 - \gamma$ が分母全体ではなく $\beta (1 - \sigma - \gamma \chi)$ だけを割る形になっています. その式に @tbl-dmp-params の値を代入すると $\kappa$ が負になるため, ここでは @eq-job-creation-dmp-rbc から導いた式を用います.]
 
 ### Simulation
 
-@azzimonti2025 は状態価格 $Q(z', X)$ と $\theta(X)$ を関数として反復計算する大域的な解法を用いていますが, ここではこれまでと同じく一次近似で解きます. 対数効用のもとでは, 状態価格は $Q(z', X) = \beta f(z' | z) c / c'$ です. したがって, 次期の変数 $x(X')$ に対する $\int Q(z', X) x(X') \, dz'$ は $\beta \mathbb{E}_t\left[(c_t / c_{t+1}) x_{t+1}\right]$ と書けて, Euler Equation と Job Creation Condition は次のようになります.
+@mukoyama2026 は状態価格 $Q(z', X)$ と $\theta(X)$ を関数として反復計算する大域的な解法を用いていますが, ここではこれまでと同じく一次近似で解きます. 対数効用のもとでは, 状態価格は $Q(z', X) = \beta f(z' | z) c / c'$ です. したがって, 次期の変数 $x(X')$ に対する $\int Q(z', X) x(X') \, dz'$ は $\beta \mathbb{E}_t\left[(c_t / c_{t+1}) x_{t+1}\right]$ と書けて, Euler Equation と Job Creation Condition は次のようになります.
 $$
 \begin{aligned}
 \frac{1}{c_t} &= \beta \mathbb{E}_t\left[\frac{1 + r_{t+1} - \delta}{c_{t+1}}\right], \\
