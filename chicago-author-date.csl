@@ -62,7 +62,14 @@
       <term name="no date" form="short">n.d.</term>
       <term name="no date">n.d.</term>
       <term name="accessed">accessed</term>
-          <term name="month-01">January</term>
+      <term name="ordinal">th</term>
+      <term name="ordinal-01">st</term>
+      <term name="ordinal-02">nd</term>
+      <term name="ordinal-03">rd</term>
+      <term name="ordinal-11">th</term>
+      <term name="ordinal-12">th</term>
+      <term name="ordinal-13">th</term>
+      <term name="month-01">January</term>
       <term name="month-01" form="short">Jan.</term>
       <term name="month-02">February</term>
       <term name="month-02" form="short">Feb.</term>

@@ -463,11 +463,12 @@ $${#eq-ramsey-linear}
 ```{r}
 #| label: matrix-A
 A <- with(pars, {
-  # Coefficient on k_hat_{t+1} in the linearized Euler equation
-  a <- beta * alpha * (alpha - 1) * k_ss(pars)^(alpha - 1) / sigma
+  const <- beta * alpha * (alpha - 1) * k_ss(pars)^(alpha - 1) / sigma
+  c <- c_ss(pars)
+  k <- k_ss(pars)
   rbind(
-    c(1 - a * c_ss(pars) / k_ss(pars), a / beta),
-    c(-c_ss(pars) / k_ss(pars), 1 / beta)
+    c(1 - const * c / k, const / beta),
+    c(-c / k, 1 / beta)
   )
 })
 A
