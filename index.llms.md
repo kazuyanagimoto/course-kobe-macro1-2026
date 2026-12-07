@@ -12,7 +12,7 @@
 
 公開
 
-最終更新: 2026年12月01日
+最終更新: 2026年12月07日
 
 # はじめに
 
@@ -70,8 +70,8 @@
 
 Ascari, Guido, and Lorenza Rossi. 2012. “Trend Inflation and Firms Price-Setting: Rotemberg Versus Calvo”. *The Economic Journal* 122 (563): 1115–41. <https://doi.org/10.1111/j.1468-0297.2012.02517.x>.
 
-Galí, Jordi. 2015. *Monetary Policy, Inflation, and the Business Cycle: An Introduction to the New Keynesian Framework and Its Applications*. 2番目 ed. Princeton University Press.
+Galí, Jordi. 2015. *Monetary Policy, Inflation, and the Business Cycle: An Introduction to the New Keynesian Framework and Its Applications*. 2nd ed. Princeton University Press.
 
-Mitman, Kurt. 2026. “Real Business Cycles”. In *Macroeconomics*, 1番目 ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <https://doi.org/10.1093/oso/9780197836019.003.0014>.
+Mitman, Kurt. 2026. “Real Business Cycles”. In *Macroeconomics*, 1st ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <https://doi.org/10.1093/oso/9780197836019.003.0014>.
 
-Mukoyama, Toshihiko, and Ayşegül Şahin. 2026. “Frictional Labor Markets”. In *Macroeconomics*, 1番目 ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <https://doi.org/10.1093/oso/9780197836019.003.0020>.
+Mukoyama, Toshihiko, and Ayşegül Şahin. 2026. “Frictional Labor Markets”. In *Macroeconomics*, 1st ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <https://doi.org/10.1093/oso/9780197836019.003.0020>.

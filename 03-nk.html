@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-183584af5f11c80cca34335377750233.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0a17d74de3e2855496f3358e4683a55c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-dc8a61fea3e32b01da0872cf4f7ae2b9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-0a17d74de3e2855496f3358e4683a55c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cafb389d9245ac6e0e0135f98759f6a3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-14f7445e1bf535cc7e7a9da377b15003.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cafb389d9245ac6e0e0135f98759f6a3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -390,7 +390,7 @@ window.Quarto = {
 \text{New Keynesian Model} = \text{RBC Model} + \text{Nominal Rigidity}.
 \]</span> Dynamic Stochastic General Equilibrium (DSGE) モデルという呼称もありますが, これはRBCモデルやNew Keynesianモデルを含む, より一般的な呼称です. この授業ではRBCモデルと区別するためにNew Keynesianモデルと呼ぶことにします.</p>
 <p>New Keynesianモデルへの主要な貢献に対して, Robert E. Hall と Michael Woodford が2026年にノーベル経済学賞を受賞しています (<a href="#fig-nobel-2026" class="quarto-xref">図&nbsp;<span>3.1</span></a>).</p>
-<div id="fig-nobel-2026" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-notes-title="出典:" data-fig-notes="[NobelPrize.org](https://www.nobelprize.org/prizes/economic-sciences/2026/summary/).">
+<div id="fig-nobel-2026" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes="[NobelPrize.org](https://www.nobelprize.org/prizes/economic-sciences/2026/summary/)." data-fig-align="center" data-fig-notes-title="出典:">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nobel-2026-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="./static/img/03-nk/nobel2026.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="図&nbsp;3.1: 2026年のノーベル経済学賞NobelPrize.org."><img src="./static/img/03-nk/nobel2026.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></a>
@@ -441,7 +441,7 @@ c_t + a_{t} = w_t n_t + \underbrace{\frac{1 + i_{t-1}}{1 + \pi_t}}_{= 1 + r_{t-1
 <li><strong>メニューコスト</strong> (menu cost): 価格を変更する際に, 印刷や広告などのコストがかかるため, 企業は頻繁に価格を変更しない</li>
 <li><strong>合理的無関心</strong> (rational inattention): 情報を収集し処理することにはコストがかかるため, 企業は合理的に情報を無視し, 価格を頻繁に変更しない</li>
 </ul>
-<div id="fig-goldberg2007" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes="@goldberg2007 の Chart 2." data-fig-notes-title="出典:">
+<div id="fig-goldberg2007" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-notes="@goldberg2007 の Chart 2.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-goldberg2007-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="./static/img/03-nk/goldberg2007_chart2.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="図&nbsp;3.2: あるビール銘柄の週次の小売価格と卸売価格@goldberg2007 の Chart 2."><img src="./static/img/03-nk/goldberg2007_chart2.svg" class="img-fluid figure-img" style="width:80.0%"></a>
@@ -826,7 +826,7 @@ i_t = r^n + \phi_{\pi}(\pi_t - \pi^*) + \phi_y \widetilde{Y}_t
 <li><span class="math inline">\(\phi_y &gt; 0\)</span> の場合, GDPギャップが正のとき, 金利を上げることで景気を抑制しようとする</li>
 </ul>
 <p>Federal Reserve Bank of Atlanta の <a href="https://www.atlantafed.org/cqer/research/taylor-rule">Taylor Rule Utility</a> では, いくつかのモデルやパラメータを指定して, Taylor Rule と実際の金利 (Fed Funds Rate) の比較を行うことができます <a href="#fig-taylor-rule" class="quarto-xref">図&nbsp;<span>3.4</span></a>. “Alternative 3” として表示されているルールが <span class="citation" data-cites="taylor1993">Taylor (<a href="references.html#ref-taylor1993" role="doc-biblioref">1993</a>)</span> のルールに近いものです. <span class="citation" data-cites="taylor1993">Taylor (<a href="references.html#ref-taylor1993" role="doc-biblioref">1993</a>)</span> の観測した1987-1992年の期間をよく説明しているだけでなく, その後の期間もある程度説明できていることがわかります.</p>
-<div id="fig-taylor-rule" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes="Federal Reserve Bank of Atlanta の [Taylor Rule Utility](https://www.atlantafed.org/cqer/research/taylor-rule) (2025年6月16日に出力)." data-fig-notes-title="出典:">
+<div id="fig-taylor-rule" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-notes-title="出典:" data-fig-notes="Federal Reserve Bank of Atlanta の [Taylor Rule Utility](https://www.atlantafed.org/cqer/research/taylor-rule) (2025年6月16日に出力).">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-taylor-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="./static/img/03-nk/atlanta-fed_taylor-rule.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="図&nbsp;3.4: Taylor Rule と Fed Funds RateFederal Reserve Bank of Atlanta の Taylor Rule Utility (2025年6月16日に出力)."><img src="./static/img/03-nk/atlanta-fed_taylor-rule.svg" class="img-fluid figure-img" style="width:80.0%"></a>
@@ -1499,7 +1499,7 @@ Bullard, James, and Kaushik Mitra. 2002. <span>“Learning about Monetary Policy
 Calvo, Guillermo A. 1983. <span>“Staggered Prices in a Utility-Maximizing Framework”</span>. <em>Journal of Monetary Economics</em> 12 (3): 383–98. <a href="https://doi.org/10.1016/0304-3932(83)90060-0">https://doi.org/10.1016/0304-3932(83)90060-0</a>.
 </div>
 <div id="ref-gali2015" class="csl-entry" role="listitem">
-Galí, Jordi. 2015. <em>Monetary Policy, Inflation, and the Business Cycle: An Introduction to the New Keynesian Framework and Its Applications</em>. 2番目 ed. Princeton University Press.
+Galí, Jordi. 2015. <em>Monetary Policy, Inflation, and the Business Cycle: An Introduction to the New Keynesian Framework and Its Applications</em>. 2nd ed. Princeton University Press.
 </div>
 <div id="ref-goldberg2007" class="csl-entry" role="listitem">
 Goldberg, Pinelopi, and Rebecca Hellerstein. 2007. <span>“Sticky Prices: Why Firms Hesitate to Adjust the Price of Their Goods”</span>. <em>Current Issues in Economics and Finance</em> 13 (10): 1–7.

@@ -1122,7 +1122,7 @@ Lucas, Robert E. 1977. “Understanding Business Cycles”. *Carnegie-Rochester 
 
 Merz, Monika. 1995. “Search in the Labor Market and the Real Business Cycle”. *Journal of Monetary Economics* 36 (2): 269–300. <https://doi.org/10.1016/0304-3932(95)01216-8>.
 
-Mitman, Kurt. 2026. “Real Business Cycles”. In *Macroeconomics*, 1番目 ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <https://doi.org/10.1093/oso/9780197836019.003.0014>.
+Mitman, Kurt. 2026. “Real Business Cycles”. In *Macroeconomics*, 1st ed., edited by Marina Azzimonti, Per Krusell, Alisdair McKay, and Toshihiko Mukoyama. Oxford University Press. <https://doi.org/10.1093/oso/9780197836019.003.0014>.
 
 Prescott, Edward C. 1986. “Theory Ahead of Business Cycle Measurement”. *Quarterly Review* 10 (4): 1–16. <https://doi.org/10.21034/qr.1042>.
 
